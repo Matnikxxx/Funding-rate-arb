@@ -8,6 +8,10 @@
   5. execution at t + latency: fees, spread, impact, latency drift, participation cap (partial fills), random missed
      fills and venue outages (missing data = venue unavailable); hedge legs are matched in base units after lot rounding
   6. mark-to-market equity
+With execution=maker_taker (fundarb/execution.py) entries and discretionary exits first rest a passive order on one leg;
+it fills only when a LATER bar trades through it (checked at that bar's close, so no look-ahead), then the other leg is
+hedged with a taker order at that close. Unfilled entries are cancelled after timeout_h; exits fall back to taker.
+Capital for resting entries is reserved. Risk exits (liquidation, basis stop, end of test) are always taker.
 Funding income and price (basis) P&L are tracked separately on every leg."""
 from __future__ import annotations
 
@@ -15,7 +19,7 @@ import math
 
 import numpy as np
 
-from .. import costs, margin, mechanics
+from .. import costs, execution, margin, mechanics, portfolio
 from ..models import HOUR_MS
 from ..positions import Leg, Position
 
@@ -82,6 +86,9 @@ class Engine:
         self.margin_util = []
         self._n = 0
         self.record_curve = record_curve
+        self.exec = strategy.p.get("execution", "taker")
+        self.mk = execution.params(cfg)
+        self.pending = []          # resting maker orders: {"kind": "open"|"close", ...}
 
     # ---- accounting helpers -------------------------------------------------------------------------------------
     def price(self, l: Leg, t):
@@ -182,14 +189,34 @@ class Engine:
             return None
         return q
 
-    def open_position(self, cand, notional, t):
-        ds, br = self.ds, self.broker
-        te = t + self.lat
+    @staticmethod
+    def _plan(cand):
         if cand["type"] == "spot_perp":
             k, sign = cand["legs"]["perp"]
-            plan = [(k, "perp", sign), (k, "spot", cand["legs"]["spot"][1])]
-        else:
-            plan = [(cand["legs"]["short"], "perp", -1), (cand["legs"]["long"], "perp", 1)]
+            return [(k, "perp", sign), (k, "spot", cand["legs"]["spot"][1])]
+        return [(cand["legs"]["short"], "perp", -1), (cand["legs"]["long"], "perp", 1)]
+
+    def open_position(self, cand, notional, t):
+        sized = self._size(cand, notional, t)
+        if sized is None:
+            return None
+        plan, qty, prices = sized
+        if self.exec != "maker_taker":
+            return self._open_legs(cand, plan, qty, prices, t, {})
+        mi = execution.maker_leg(self.cfg, [(k, m) for k, m, _ in plan], cand["asset"])
+        k, m, sgn = plan[mi]
+        if not self.broker.venue_up(k[0], t):
+            self.events.append({"ts": t, "event": "maker_not_posted_venue_down", "key": cand["key"]})
+            return None
+        self.pending.append({"kind": "open", "cand": cand, "notional": notional, "plan": plan, "qty": qty, "prices": prices, "mi": mi,
+                             "side": sgn, "limit": execution.limit_price(self.cfg, prices[mi], sgn, cand["asset"]), "placed": t,
+                             "need": portfolio.capital_need(cand, notional, self.leverage)})
+        self.events.append({"ts": t, "event": "maker_posted", "key": cand["key"], "leg": f"{k[0]}:{m}"})
+        return None
+
+    def _size(self, cand, notional, t):
+        ds, br = self.ds, self.broker
+        plan = self._plan(cand)
         prices = [ds.price(m, k, t) for k, m, _ in plan]
         if any(p is None for p in prices):
             return None
@@ -202,9 +229,16 @@ class Engine:
             return None
         if qty < notional / np.mean(prices) * 0.999:
             self.events.append({"ts": t, "event": "partial_fill_liquidity_cap", "key": cand["key"], "filled_frac": qty * np.mean(prices) / notional})
+        return plan, qty, prices
+
+    def _open_legs(self, cand, plan, qty, prices, t, fills):
+        """Execute the legs; `fills` maps a plan index to an already-determined (maker) fill, executed first."""
+        ds = self.ds
+        te = t + self.lat
         legs = []
-        for k, m, sgn in plan:
-            q = self._fill_leg(k, m, sgn * qty, t)
+        for i in sorted(range(len(plan)), key=lambda i: i not in fills):
+            k, m, sgn = plan[i]
+            q = fills.get(i) or self._fill_leg(k, m, sgn * qty, t)
             if q is None:
                 self.events.append({"ts": t, "event": "leg_fill_failed", "key": cand["key"], "leg": f"{k[0]}:{m}", "unwound": len(legs)})
                 for l in legs:                                       # unwind the already-filled leg (costs are real)
@@ -237,9 +271,9 @@ class Engine:
         self.positions.append(pos)
         return pos
 
-    def _close_leg(self, l: Leg, t, force=False):
+    def _close_leg(self, l: Leg, t, force=False, q=None):
         k = (l.exchange, l.asset)
-        q = self.broker.quote(k, l.market, t, -l.qty)
+        q = q or self.broker.quote(k, l.market, t, -l.qty)
         if q is None:
             if not force:
                 return False
@@ -257,17 +291,92 @@ class Engine:
         l.margin = 0.0
         return True
 
+    # ---- passive (maker) orders -----------------------------------------------------------------------------
+    RISK_EXITS = ("leg_liquidated", "basis_stop", "end_of_test")
+
+    def _maker_fill(self, k, market, side, limit, qty, t):
+        """Maker fill dict if the bar closing at t traded through `limit` (and the queue draw succeeds), else None."""
+        s = self.ds.series(market, k)
+        i = s.idx(t) if s else -1
+        if i < 0 or not self.broker.venue_up(k[0], t):
+            return None
+        if not execution.bar_fills(self.cfg, side, limit, float(s.low[i]), float(s.high[i])):
+            return None
+        if self.rng.random() >= self.mk["fill_prob"]:
+            return None
+        fee = costs.fee_rate(self.cfg, k[0], market, maker=True) * abs(qty) * limit
+        return {"mid": limit, "px": limit, "fee": fee, "slippage": 0.0, "maker": True}
+
+    def process_pending(self, t):
+        keep = []
+        for o in self.pending:
+            age_h = (t - o["placed"]) / HOUR_MS
+            if o["kind"] == "open":
+                k, m, sgn = o["plan"][o["mi"]]
+                q = self._maker_fill(k, m, sgn, o["limit"], o["qty"], t) if age_h > 0 else None
+                if q is not None:
+                    self.events.append({"ts": t, "event": "maker_filled", "key": o["cand"]["key"], "kind": "open", "age_h": age_h})
+                    prices = [self.ds.price(mm, kk, t) or px for (kk, mm, _), px in zip(o["plan"], o["prices"])]
+                    pos = self._open_legs(o["cand"], o["plan"], o["qty"], prices, t, {o["mi"]: q})
+                    if pos is None:
+                        self.events.append({"ts": t, "event": "maker_hedge_failed", "key": o["cand"]["key"]})
+                    else:
+                        pos.meta["execution"] = {"mode": "maker_taker", "maker_leg": f"{k[0]}:{m}", "entry_wait_h": age_h}
+                elif age_h >= self.mk["timeout_h"]:
+                    self.events.append({"ts": t, "event": "maker_expired", "key": o["cand"]["key"], "kind": "open"})
+                else:
+                    keep.append(o)
+            else:
+                p = o["pos"]
+                if p not in self.positions:
+                    continue
+                l = p.legs[o["mi"]]
+                q = self._maker_fill((l.exchange, l.asset), l.market, -1 if l.qty > 0 else 1, o["limit"], l.qty, t) if age_h > 0 else None
+                if q is not None:
+                    self.events.append({"ts": t, "event": "maker_filled", "key": p.meta.get("key"), "kind": "close", "age_h": age_h})
+                    self._close_leg(l, t, q=q)
+                    self._finish_close(p, t, o["reason"])
+                elif age_h >= self.mk["timeout_h"]:
+                    self.events.append({"ts": t, "event": "maker_expired", "key": p.meta.get("key"), "kind": "close"})
+                    p.meta["maker_close_expired"] = True
+                    self.close_position(p, t, o["reason"])
+                else:
+                    keep.append(o)
+        self.pending = keep
+
+    def request_close(self, p, t, reason):
+        """Exit: taker for risk exits (or after a maker exit expired); otherwise rest a passive order on one leg."""
+        if self.exec != "maker_taker" or reason in self.RISK_EXITS or p.meta.get("maker_close_expired"):
+            self.pending = [o for o in self.pending if o.get("pos") is not p]
+            return self.close_position(p, t, reason)
+        if any(o.get("pos") is p for o in self.pending):
+            return False
+        mi = execution.maker_leg(self.cfg, [((l.exchange, l.asset), l.market) for l in p.legs], p.asset)
+        l = p.legs[mi]
+        mid = self.last_price(l, t)
+        self.pending.append({"kind": "close", "pos": p, "mi": mi, "reason": reason, "placed": t,
+                             "limit": execution.limit_price(self.cfg, mid, -1 if l.qty > 0 else 1, p.asset)})
+        self.events.append({"ts": t, "event": "maker_posted", "key": p.meta.get("key"), "kind": "close", "leg": f"{l.exchange}:{l.market}"})
+        return False
+
+    def reserved(self):
+        return sum(o["need"] for o in self.pending if o["kind"] == "open")
+
+    def _finish_close(self, p, t, reason):
+        for l in p.legs:                    # hedge legs: taker, forced (never leave the maker leg's partner naked)
+            if l.open:
+                self._close_leg(l, t, force=True)
+        p.close_ts, p.exit_reason = t + self.lat, reason
+        self.s.notify_exit(p.meta.get("key"), t)
+        self.positions.remove(p)
+        self.closed.append(p)
+
     def close_position(self, p, t, reason):
         legs = [l for l in p.legs if l.open]
         if not all(self.broker.quote((l.exchange, l.asset), l.market, t, -l.qty) for l in legs) and reason != "end_of_test":
             self.events.append({"ts": t, "event": "close_deferred_venue_unavailable", "position": p.id})
             return False
-        for l in legs:
-            self._close_leg(l, t, force=True)
-        p.close_ts, p.exit_reason = t + self.lat, reason
-        self.s.notify_exit(p.meta.get("key"), t)
-        self.positions.remove(p)
-        self.closed.append(p)
+        self._finish_close(p, t, reason)
         return True
 
     # ---- main loop ----------------------------------------------------------------------------------------------
@@ -279,13 +388,16 @@ class Engine:
             t = int(t)
             self.settle(t_prev, t)
             self.margin_step(t)
+            if self.pending:
+                self.process_pending(t)
             if i % every == 0:
                 for p in list(self.positions):
                     r = self.s.exit_reason(self.ds, t, p)
                     if r:
-                        self.close_position(p, t, r)
+                        self.request_close(p, t, r)
                 eq = self.equity(t)
-                for cand, n in self.s.select(self.ds, t, self.positions, eq, self.cash):
+                pend = [(o["cand"], o["notional"]) for o in self.pending if o["kind"] == "open"]
+                for cand, n in self.s.select(self.ds, t, self.positions, eq, self.cash - self.reserved(), pend):
                     self.open_position(cand, n, t)
             if self.record_curve:
                 gross = sum(abs(l.qty) * self.last_price(l, t) for p in self.positions for l in p.legs if l.open)
@@ -293,6 +405,10 @@ class Engine:
                 self.curve.append((t, self.equity(t), gross, net_delta))
             t_prev = t
         if len(grid):
+            for o in self.pending:
+                if o["kind"] == "open":
+                    self.events.append({"ts": int(grid[-1]), "event": "maker_cancelled_end", "key": o["cand"]["key"]})
+            self.pending = []
             for p in list(self.positions):
                 self.close_position(p, int(grid[-1]), "end_of_test")
             if self.record_curve:

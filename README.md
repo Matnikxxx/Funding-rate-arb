@@ -15,7 +15,7 @@ allocation, a static dashboard, and manual GitHub Actions controls.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests                      # 80 deterministic tests, no network
+python -m pytest -q tests                      # 92 deterministic tests, no network
 python -m fundarb connectivity                 # real venue checks -> results/connectivity.json
 python -m fundarb collect --days 365           # real history -> data/
 python -m fundarb scan --minutes 0             # one live scan -> results/scanner/latest.json

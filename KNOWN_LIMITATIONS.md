@@ -35,8 +35,14 @@
   cascades, auto-deleveraging and insurance-fund events are not modelled.
 * Exchange counterparty default and withdrawal freezes are not modelled.
 * Transfers between venues are a delay plus a fee; failed transfers are not.
-* Maker / post-only execution is not modelled: all fills are taker. This is
-  the dominant cost driver in the results.
+* Maker execution (`maker_taker`) is a bar/quote trade-through model, not a
+  queue simulation: there is no historical order-book or trade data, so
+  queue position is a flat `fill_prob`. On hourly bars a 1 bp trade-through
+  happens in most hours, so fill rates come out high (87–100% in the real-data
+  runs); the hedge is priced at the fill bar's close, so adverse selection
+  shows up as basis P&L and is likely overstated in size by the up-to-1 h
+  hedge delay. Baselines stay taker.
+* Paper maker orders live in memory and are cancelled at session end.
 
 ## Research results
 

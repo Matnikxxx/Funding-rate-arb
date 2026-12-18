@@ -71,6 +71,16 @@ def summarize(engine, trades: list[dict]) -> dict:
             ex[e] = ex.get(e, 0) + t["notional"]
     m["exchange_exposure_notional"] = ex
     m["return_on_allocated_capital"] = m["net_profit"] / cap
+    ev = {}
+    for e in engine.events:
+        if e["event"].startswith("maker_"):
+            k = f'{e["event"]}_{e.get("kind", "open")}' if e["event"] in ("maker_posted", "maker_filled", "maker_expired") else e["event"]
+            ev[k] = ev.get(k, 0) + 1
+    if ev:
+        posted = ev.get("maker_posted_open", 0) + ev.get("maker_posted_close", 0)
+        filled = ev.get("maker_filled_open", 0) + ev.get("maker_filled_close", 0)
+        m["maker"] = {**ev, "fill_rate": filled / posted if posted else None,
+                      "avg_wait_h": float(np.mean(w)) if (w := [e["age_h"] for e in engine.events if e["event"] == "maker_filled"]) else None}
     return m
 
 

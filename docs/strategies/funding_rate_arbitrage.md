@@ -51,6 +51,10 @@ immutable, hash-locked baseline in `research/baselines/<family>.json`.
 `leverage 3`, `max_positions 4`, `max_position_pct 0.3`, `max_asset_pct 0.5`,
 `max_exchange_pct 0.6`, `allow_short_spot false`.
 
+Optional parameters added later, neutral by default so v1.0 baselines are
+unchanged: `execution` (`taker` | `maker_taker`, see BACKTESTING_GUIDE.md),
+`forecast_shrink` (0 = off) and `shrink_prior_h` (2160).
+
 ## What the data says (see docs/research/funding_research.md)
 
 On the 2025-12 → 2026-12 window collected from seven venues, median gross

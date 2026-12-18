@@ -13,7 +13,9 @@
     "latency_ms": 500,
     "latency_vol_multiple": 1.0,
     "missed_fill_prob": 0.01,
-    "use_maker": false
+    "use_maker": false,
+    "maker": {"_doc": "Passive-fill model for execution=maker_taker (fundarb/execution.py). No historical queue data exists: fills need a trade-through and a queue draw. Assumptions, not measurements.",
+              "through_bps": 1.0, "fill_prob": 0.8, "timeout_h": 3, "adverse_bps": 1.0}
   },
   "borrow": {
     "_doc": "Spot borrow APR for shorting spot (negative-funding spot-perp). UNVERIFIED assumption: exchange margin rates vary hourly and availability is not guaranteed.",

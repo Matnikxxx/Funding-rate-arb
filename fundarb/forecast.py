@@ -11,7 +11,13 @@ from __future__ import annotations
 
 import numpy as np
 
-METHODS = ("last", "mean", "ema", "ar1", "ridge")
+METHODS = ("last", "mean", "ema", "ar1", "ridge", "shrunk")
+
+
+def shrink(pred: float, prior: float, w: float) -> float:
+    """Pull a forecast toward a prior (the series' long-run mean): (1 - w) * pred + w * prior, w in [0, 1]."""
+    w = min(1.0, max(0.0, w))
+    return (1 - w) * pred + w * prior
 
 
 def predict(x: np.ndarray, method="mean", window=21, alpha=0.2, lam=1e-6, extra=None) -> float:
@@ -36,6 +42,8 @@ def predict(x: np.ndarray, method="mean", window=21, alpha=0.2, lam=1e-6, extra=
         return float(a + b * x[-1])
     if method == "ridge":
         return _ridge(x, window, lam, extra)
+    if method == "shrunk":                      # trailing mean shrunk halfway toward a 10x longer mean
+        return shrink(float(x[-window:].mean()), float(x[-10 * window:].mean()), 0.5)
     raise ValueError(method)
 
 

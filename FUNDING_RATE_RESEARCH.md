@@ -19,5 +19,15 @@ platform's commands.
 
 **Conclusion.** In the observed low-funding regime, taker-executed funding
 arbitrage did not cover costs, and the platform's baselines correctly
-abstained. The next research directions are maker execution modelling and
-forecast shrinkage.
+abstained.
+
+**Maker execution and shrinkage (added later).** A maker-taker execution model
+and forecast shrinkage were added and tested (journal 2026-12-18T23:55Z,
+lessons L-RES-3 … L-RES-5). Maker execution alone cut fees but lost more to
+adverse selection in basis P&L. Shrinkage halved entries and turned the
+hurdles-removed spot-perp run positive (+37); maker + shrinkage was positive
+on both families in-sample (+43 / +120), with perp-perp carried by basis
+noise. In the research loop the compound H-COMBO-1 (30-day hold, 6% hurdle,
+maker, shrink) was the first change to trade out of sample (1–2 trades per
+window) but failed the cost-stress, walk-forward and (adaptive) risk gates.
+No strategy version was promoted.

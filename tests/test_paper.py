@@ -142,3 +142,46 @@ def test_paper_vs_backtest_per_day_comparison():
     row = {r["metric"]: r for r in c["rows"]}
     assert c["backtest"] == "b1" and row["net_pnl"]["paper_per_day"] == 5.0 and row["net_pnl"]["backtest_per_day"] == 3.0
     assert paper_vs_backtest({"sessions": []}, rp, bts) is None
+
+
+def test_paper_maker_entry_waits_for_trade_through_then_hedges(env, monkeypatch):
+    import copy
+    store, clock, ad, path = env
+    cfg = copy.deepcopy(CFG)
+    cfg["costs"]["maker"] = {**cfg["costs"].get("maker", {}), "fill_prob": 1.0}
+    eng = PaperEngine(cfg, FundingStrategy({"mode": "spot_perp", "execution": "maker_taker"}, cfg), ad, store, state_path=path,
+                      clock=clock, sleep=lambda s: None)
+    eng.build_market(["BTC"])
+    cash0 = eng.state["cash"]
+    eng.tick()
+    assert not eng.positions and len(eng.pending) == 1 and eng.state["maker_orders"][-1]["event"] == "posted"
+    limit = eng.pending[0]["limit"]                                    # short perp rests at the ask
+    assert limit == pytest.approx(100.01)
+    clock.t += 60_000
+    eng.tick()
+    assert not eng.positions                                           # quotes unchanged: no trade-through, no fill
+    ad["exa"].price = 100.05                                           # bid moves through the resting ask
+    clock.t += 60_000
+    eng.tick()
+    assert len(eng.positions) == 1
+    p = eng.positions[0]
+    perp = next(l for l in p.legs if l.market == "perp")
+    assert perp.entry_fill == limit and p.meta["execution"]["maker_leg"] == "exa:perp"
+    assert sum(l.qty for l in p.legs) == pytest.approx(0, abs=1e-9)
+    assert eng.state["cash"] < cash0
+
+
+def test_paper_maker_entry_expires_without_cost(env):
+    import copy
+    store, clock, ad, path = env
+    cfg = copy.deepcopy(CFG)
+    cfg["costs"]["maker"] = {**cfg["costs"].get("maker", {}), "timeout_h": 1}
+    eng = PaperEngine(cfg, FundingStrategy({"mode": "spot_perp", "execution": "maker_taker"}, cfg), ad, store, state_path=path,
+                      clock=clock, sleep=lambda s: None)
+    eng.build_market(["BTC"])
+    cash0 = eng.state["cash"]
+    eng.tick()
+    clock.t += HOUR_MS + 60_000
+    eng.process_pending(clock.t)
+    assert not eng.positions and not eng.pending and eng.state["cash"] == cash0
+    assert [o["event"] for o in eng.state["maker_orders"]] == ["posted", "expired"]

@@ -113,6 +113,11 @@ Walk-forward, one-step and one-day-ahead, vs the "last settled" baseline
   (selection bias): ranking on a forecast picks its positive errors. A
   shrinkage toward the long-run mean is the obvious next hypothesis.
 * Machine learning beyond ridge was not justified by these gains.
+* The `shrunk` forecaster (50/50 window mean and 10×-window mean) was worse
+  than "last" for the next settlement (median skill −6.5%) and behind EMA for
+  the next day (+15% vs +21%; best in 9/35 series). Shrinkage inside the
+  strategy (`forecast_shrink`) helps by countering the selection bias, not by
+  better point accuracy (see §8b).
 
 ## 7. Portfolio and adaptive (§4E, §4F)
 
@@ -128,12 +133,42 @@ H-NOTRADE-2 (30-day hold, 6%) both **rejected** for every family (no trade or
 no improvement on the validation window). An earlier run on gapped KuCoin data
 (EXP-0001 … EXP-0011) is superseded; see failure F-0027.
 
+## 8b. Maker execution and forecast shrinkage
+
+Same hurdles-removed exploratory parameters as §2/§3 (in-sample, not
+strategy versions; `results/backtests/20261218T2242*–2256*`):
+
+| Variant | spot_perp net (trades) | perp_perp net (trades) |
+|---|---|---|
+| taker | −71.95 (18) | −156.31 (42) |
+| maker_taker | −119.93 (24) | −381.42 (44) |
+| shrink 0.5 | +37.43 (10) | −137.87 (21) |
+| maker_taker + shrink 0.5 | +42.78 (13) | +119.85 (24) |
+
+(The taker perp_perp number replaces −261.30, which was computed on the
+pre-fix KuCoin data.) Maker fill rate 87–100%, average wait 1.1–1.2 h.
+Maker alone lowered fees but basis P&L fell from +5 to −318 on perp_perp:
+the resting leg fills after the price moves through it, and the taker hedge
+pays for that move (adverse selection, probably overstated by hourly bars).
+Shrinkage reduced realised-vs-expected over-estimation only slightly
+(spot 0.71 → 0.79) but skipped half the entries. The positive maker+shrink
+perp_perp result depends on +89.52 of basis P&L and is not evidence of edge.
+
+Research loop (EXP-0030 … EXP-0101): H-EXEC-1 and H-FC-2 tied 0 vs 0 trades
+on the validation window. The compound H-COMBO-1 traded out of sample
+(validation: perp_perp/portfolio +14.16 on 1 trade, momentum +1.35 on 1,
+adaptive +48.37 on 2) and failed gates 2 (costs ×1.5), 4/5 (out-of-sample,
+walk-forward 25–50% folds positive), 8 (vs baseline), adaptive also 6 (leg
+liquidations in stress). Rejected.
+
 ## 9. Conclusions and next hypotheses
 
 1. In this regime, a taker-only funding carry does not cover costs; abstaining
    was correct. The cost side decides: maker execution (≈0–2 bps vs 5–10 bps)
-   would change the arithmetic and is the next thing to model (needs a
-   passive-fill model; not implemented — see KNOWN_LIMITATIONS.md).
-2. Forecasts should be shrunk toward long-run means before ranking.
+   would change the arithmetic. Now modelled (§8b): fee savings are real but
+   adverse selection on the resting leg ate them in this data; a finer
+   (minute-bar or trade) fill model is needed to size that effect.
+2. Forecast shrinkage before ranking (§8b) halves entries and removes the
+   worst selection-bias trades; it is a filter, not a better forecast.
 3. Liquidation risk at 3× over multi-week holds is material even for hedged
    positions (9 leg liquidations across the two exploratory runs).

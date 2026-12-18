@@ -37,6 +37,16 @@ HYPOTHESES = {
                 "apply": lambda p: {"leverage": max(1.5, round(p["leverage"] * 0.6, 2))}},
     "H-SIZE-1": {"addresses": ["poor_sizing", "exchange_failure", "rule_violation"], "desc": "Smaller positions (60%) to stay inside displayed liquidity.",
                  "apply": lambda p: {"max_position_pct": round(p["max_position_pct"] * 0.6, 3)}},
+    "H-EXEC-1": {"addresses": ["excessive_fees", "no_trades", "negative_net"], "desc": "Maker-taker execution: rest the cheaper leg at the touch "
+                                                                                 "(fills only on a later trade-through), hedge with taker.",
+                 "apply": lambda p: {"execution": "maker_taker"}},
+    "H-FC-2": {"addresses": ["forecast_error"], "desc": "Shrink the funding forecast 50% toward the series' 90-day settled mean.",
+               "apply": lambda p: {"forecast_shrink": 0.5}},
+    "H-COMBO-1": {"addresses": ["no_trades", "excessive_fees", "negative_net"],
+                  "desc": "Compound (added after every single change tied at 0 trades): H-NOTRADE-2's 30-day hold and 6% hurdle "
+                          "+ maker-taker execution + forecast shrink 0.5.",
+                  "apply": lambda p: {"horizon_h": 720, "min_hold_h": 168, "entry_min_apr": 0.06, "max_breakeven_settlements": 30,
+                                      "execution": "maker_taker", "forecast_shrink": 0.5}},
     "H-NOTRADE-1": {"addresses": ["no_trades"], "desc": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
                     "apply": lambda p: {"entry_min_apr": round(p["entry_min_apr"] * 0.6, 4), "max_breakeven_settlements": p["max_breakeven_settlements"] + 3}},
     "H-NOTRADE-2": {"addresses": ["no_trades"], "desc": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) "

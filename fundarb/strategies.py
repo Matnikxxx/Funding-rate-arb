@@ -13,7 +13,7 @@ import math
 
 import numpy as np
 
-from . import costs, forecast, portfolio
+from . import costs, execution, forecast, portfolio
 from .models import HOUR_MS
 
 DEFAULTS = {
@@ -38,17 +38,25 @@ DEFAULTS = {
     "adaptive_k": 1.0,
     "max_positions": 4, "max_position_pct": 0.3, "max_asset_pct": 0.5, "max_exchange_pct": 0.6, "min_score": 0.0,
     "leverage": 3.0,                  # FR-RK-01
+    "execution": "taker",             # FR-COST-03: taker | maker_taker (one passive leg, taker hedge on fill)
+    "forecast_shrink": 0.0,           # FR-FC-02: weight pulling each forecast toward the series' long-run mean
+    "shrink_prior_h": 2160,           # long-run window for the shrinkage prior (90 days, settled history only)
 }
 
 
-def round_trip_cost_frac(cfg, mkt, legs, asset, notional, t):
-    """Open + close cost as a fraction of notional for the given legs [(exchange_key, market)]."""
+def round_trip_cost_frac(cfg, mkt, legs, asset, notional, t, execution_mode="taker"):
+    """Open + close cost as a fraction of notional for the given legs [(exchange_key, market)].
+    maker_taker: the leg chosen by execution.maker_leg is costed as a passive fill on both entry and exit."""
+    mi = execution.maker_leg(cfg, legs, asset) if execution_mode == "maker_taker" else None
     tot = 0.0
-    for k, market in legs:
-        s = mkt.series(market, k)
-        hv = s.volume_usd(t) if s else None
-        vol = s.vol_h(t) if s else None
-        c = costs.leg_cost(cfg, k[0], market, asset, notional, hv, None, vol)
+    for i, (k, market) in enumerate(legs):
+        if i == mi:
+            c = execution.maker_cost(cfg, k[0], market, asset, notional)
+        else:
+            s = mkt.series(market, k)
+            hv = s.volume_usd(t) if s else None
+            vol = s.vol_h(t) if s else None
+            c = costs.leg_cost(cfg, k[0], market, asset, notional, hv, None, vol)
         tot += c["fee"] + c["slippage"]
     return 2 * tot / notional
 
@@ -80,6 +88,9 @@ class FundingStrategy:
             x = f.hourly[max(0, j - max(n, self.p["z_window"])):j]
             xs = x[-n:]
             pred = forecast.predict(xs, self.p["forecast"], window=len(xs))
+            if self.p["forecast_shrink"] > 0:          # counter selection bias: ranking on a forecast picks its errors
+                prior = f.hourly[max(0, j - int(self.p["shrink_prior_h"] / iv)):j].mean()
+                pred = forecast.shrink(pred, prior, self.p["forecast_shrink"])
             zw = x[-self.p["z_window"]:]
             sd = zw.std()
             streak = 0
@@ -132,7 +143,7 @@ class FundingStrategy:
                 if abs(pp / ps - 1) * 1e4 > P["entry_max_basis_bps"]:
                     continue
                 persist = f["pos_frac"] if sign > 0 else 1 - f["pos_frac"]
-                rt = round_trip_cost_frac(self.cfg, mkt, [(k, "perp"), (k, "spot")], k[1], 10_000, t)
+                rt = round_trip_cost_frac(self.cfg, mkt, [(k, "perp"), (k, "spot")], k[1], 10_000, t, P["execution"])
                 c = self._cand(mkt, t, "spot_perp", k[1], [k], {"perp": (k, -sign), "spot": (k, sign)}, edge, rt, persist,
                                f["interval"], [f], sign, f["std"])
                 if c:
@@ -148,7 +159,7 @@ class FundingStrategy:
                     edge = fcs[hi]["pred"] - fcs[lo]["pred"]
                     if edge <= 0:
                         continue
-                    rt = round_trip_cost_frac(self.cfg, mkt, [(hi, "perp"), (lo, "perp")], asset, 10_000, t)
+                    rt = round_trip_cost_frac(self.cfg, mkt, [(hi, "perp"), (lo, "perp")], asset, 10_000, t, P["execution"])
                     persist = self._diff_persistence(mkt, hi, lo, t)
                     c = self._cand(mkt, t, "perp_perp", asset, [hi, lo], {"short": hi, "long": lo}, edge, rt, persist,
                                    fcs[hi]["interval"], [fcs[hi]], 1,                # break-even counted in receiving-leg settlements
@@ -218,7 +229,7 @@ class FundingStrategy:
             return "momentum_flip"
         return None
 
-    def select(self, mkt, t, open_positions, equity, free_cash):
+    def select(self, mkt, t, open_positions, equity, free_cash, pending=()):
         cands = self.candidates(mkt, t)
         lim = {k: self.p[k] for k in ("max_positions", "max_position_pct", "max_asset_pct", "max_exchange_pct", "min_score")}
-        return portfolio.allocate(cands, equity, free_cash, open_positions, lim, self.p["leverage"])
+        return portfolio.allocate(cands, equity, free_cash, open_positions, lim, self.p["leverage"], pending)

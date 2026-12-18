@@ -28,7 +28,7 @@
 ```
 {
  "version": "perp_perp-v1.0-baseline+custom",
- "backtest": "20261218T182746Z-perp_perp",
+ "backtest": "20261218T225626Z-perp_perp",
  "synthetic_backtest": false,
  "paper_days": 0.027377141203703704,
  "backtest_days": 365.17,
@@ -36,22 +36,22 @@
   {
    "metric": "net_pnl",
    "paper_per_day": -140.895985433118,
-   "backtest_per_day": -0.7155501343304645
+   "backtest_per_day": 0.3282145368261479
   },
   {
    "metric": "funding_received",
    "paper_per_day": 2.736825925105753,
-   "backtest_per_day": 1.3828113711552974
+   "backtest_per_day": 1.4118081757585472
   },
   {
    "metric": "funding_paid",
    "paper_per_day": 0.05731671168057432,
-   "backtest_per_day": 0.8312229375336657
+   "backtest_per_day": 0.8443098647300692
   },
   {
    "metric": "settlements",
    "paper_per_day": 109.58046998691545,
-   "backtest_per_day": 85.73814935509489
+   "backtest_per_day": 90.0594243776871
   }
  ],
  "note": "Rates are per day of observed time; short paper sessions are not statistically comparable."

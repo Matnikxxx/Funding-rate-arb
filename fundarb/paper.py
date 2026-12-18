@@ -16,7 +16,7 @@ import time
 
 import numpy as np
 
-from . import costs, exchanges, margin, mechanics
+from . import costs, exchanges, execution, margin, mechanics, portfolio
 from .backtest.data import Dataset
 from .collect import collect, resolve
 from .exchanges.base import ExchangeError
@@ -68,6 +68,11 @@ class PaperEngine:
         self.positions = [pos_from_dict(p) for p in self.state["open_positions"]]
         self.stop = False
         self.mkt: LiveMarket | None = None
+        # shortcut: resting maker orders live in memory and are cancelled when a session ends (logged in
+        # state["maker_orders"]); persist them only if sessions ever need to hand over working orders.
+        self.pending = []
+        self.rng = np.random.default_rng(cfg["backtest"]["seed"])
+        self.mk = execution.params(cfg)
 
     # ---- state ----------------------------------------------------------------------------------------------
     def _load(self, capital):
@@ -233,10 +238,114 @@ class PaperEngine:
         if any(x is None for x in px):
             return None
         qty = notional / float(np.mean(px))
-        legs = []
+        if self.s.p.get("execution") == "maker_taker":
+            return self._post_maker(cand, plan, qty, notional, now)
+        return self._open_plan(cand, plan, qty, now, {})
+
+    def _log_maker(self, now, event, key, **kw):
+        self.state.setdefault("maker_orders", []).append({"ts": now, "event": event, "key": key, **kw})
+
+    def _hedge_capacity(self, plan, mi, qty):
+        """Base quantity the other leg(s) can take now (book depth); a maker fill never exceeds it."""
+        cap = qty
         for i, (k, m, sgn) in enumerate(plan):
-            want = sgn * (qty if i == 0 else abs(legs[0].qty))      # second leg matches what the first actually filled
-            fl, err = self._fill(k, m, want, now)
+            if i != mi:
+                try:
+                    b = self.book(m, k)
+                    cap = min(cap, walk(b.asks if sgn > 0 else b.bids, "buy" if sgn > 0 else "sell", qty=qty).filled)
+                except (ExchangeError, IndexError):
+                    return 0.0
+        return cap
+
+    def _post_maker(self, cand, plan, qty, notional, now):
+        mi = execution.maker_leg(self.cfg, [(k, m) for k, m, _ in plan], cand["asset"])
+        k, m, sgn = plan[mi]
+        qty = self._hedge_capacity(plan, mi, qty)
+        if qty <= 0:
+            self._log_maker(now, "not_posted", cand["key"], error="no hedge liquidity")
+            return None
+        try:
+            b = self.book(m, k)
+            limit = b.bids[0][0] if sgn > 0 else b.asks[0][0]          # join the touch on our side
+        except (ExchangeError, IndexError) as e:
+            self._log_maker(now, "not_posted", cand["key"], error=str(e)[:120])
+            return None
+        self.pending.append({"kind": "open", "cand": cand, "plan": plan, "qty": qty, "mi": mi, "side": sgn, "limit": limit,
+                             "placed": now, "need": portfolio.capital_need(cand, notional, self.s.p["leverage"]), "notional": notional})
+        self._log_maker(now, "posted", cand["key"], leg=f"{k[0]}:{m}", side=sgn, limit=limit, qty=qty)
+        return None
+
+    def _maker_fill(self, k, m, side, limit, qty, now):
+        try:
+            b = self.book(m, k)
+            hit = execution.book_fills(self.cfg, side, limit, b.bids[0][0], b.asks[0][0])
+        except (ExchangeError, IndexError):
+            return None
+        if not hit or self.rng.random() >= self.mk["fill_prob"]:
+            return None
+        return {"qty": math.copysign(abs(qty), side), "px": limit, "mid": limit, "slippage": 0.0, "levels": 0, "complete": True,
+                "fee": costs.fee_rate(self.cfg, k[0], m, maker=True) * abs(qty) * limit, "maker": True}
+
+    def process_pending(self, now):
+        keep = []
+        for o in self.pending:
+            age_h = (now - o["placed"]) / HOUR_MS
+            if o["kind"] == "open":
+                k, m, sgn = o["plan"][o["mi"]]
+                # partial maker fill sized to what can be hedged right now; the rest of the resting order is cancelled
+                q = self._hedge_capacity(o["plan"], o["mi"], o["qty"]) if now > o["placed"] else 0.0
+                fl = self._maker_fill(k, m, sgn, o["limit"], q, now) if q > 0 else None
+                if fl:
+                    self._log_maker(now, "filled", o["cand"]["key"], age_h=age_h)
+                    p = self._open_plan(o["cand"], o["plan"], q, now, {o["mi"]: fl})
+                    if p:
+                        p.meta["execution"] = {"mode": "maker_taker", "maker_leg": f"{k[0]}:{m}", "entry_wait_h": age_h}
+                elif age_h >= self.mk["timeout_h"]:
+                    self._log_maker(now, "expired", o["cand"]["key"])
+                else:
+                    keep.append(o)
+            else:
+                p = o["pos"]
+                if p not in self.positions:
+                    continue
+                l = p.legs[o["mi"]]
+                fl = self._maker_fill((l.exchange, l.asset), l.market, -1 if l.qty > 0 else 1, o["limit"], l.qty, now) if now > o["placed"] else None
+                if fl:
+                    self._log_maker(now, "filled", p.meta.get("key"), kind="close", age_h=age_h)
+                    self._close_leg(l, now, fl)
+                    self.close(p, now, o["reason"])
+                elif age_h >= self.mk["timeout_h"]:
+                    self._log_maker(now, "expired", p.meta.get("key"), kind="close")
+                    p.meta["maker_close_expired"] = True
+                    self.close(p, now, o["reason"])
+                else:
+                    keep.append(o)
+        self.pending = keep
+
+    def request_close(self, p, now, reason):
+        """Risk exits (liquidation, basis stop) and expired maker exits are taker; others rest a passive order first."""
+        if self.s.p.get("execution") != "maker_taker" or reason in ("leg_liquidated", "basis_stop") or p.meta.get("maker_close_expired"):
+            self.pending = [o for o in self.pending if o.get("pos") is not p]
+            return self.close(p, now, reason)
+        if any(o.get("pos") is p for o in self.pending):
+            return None
+        mi = execution.maker_leg(self.cfg, [((l.exchange, l.asset), l.market) for l in p.legs], p.asset)
+        l = p.legs[mi]
+        try:
+            b = self.book(l.market, (l.exchange, l.asset))
+            limit = b.asks[0][0] if l.qty > 0 else b.bids[0][0]
+        except (ExchangeError, IndexError):
+            return self.close(p, now, reason)
+        self.pending.append({"kind": "close", "pos": p, "mi": mi, "reason": reason, "placed": now, "limit": limit})
+        self._log_maker(now, "posted", p.meta.get("key"), kind="close", leg=f"{l.exchange}:{l.market}", limit=limit)
+
+    def _open_plan(self, cand, plan, qty, now, fills):
+        """Fill the legs, pre-determined (maker) fills first; later legs match the first leg's filled base quantity."""
+        legs = []
+        for n, i in enumerate(sorted(range(len(plan)), key=lambda i: i not in fills)):
+            k, m, sgn = plan[i]
+            want = sgn * (qty if n == 0 else abs(legs[0].qty))      # second leg matches what the first actually filled
+            fl, err = (fills[i], None) if i in fills else self._fill(k, m, want, now)
             if fl is None:
                 self.state["warnings"].append({"ts": now, "key": cand["key"], "warning": f"leg {k}:{m} failed: {err}; unwinding"})
                 for l in legs:
@@ -273,9 +382,9 @@ class PaperEngine:
         self.positions.append(p)
         return p
 
-    def _close_leg(self, l, now):
+    def _close_leg(self, l, now, fl=None):
         k = (l.exchange, l.asset)
-        fl, err = self._fill(k, l.market, -l.qty, now)
+        fl, err = (fl, None) if fl else self._fill(k, l.market, -l.qty, now)
         if fl is None:
             px = self.leg_price(l)
             fl = {"px": px, "mid": px, "fee": costs.fee_rate(self.cfg, l.exchange, l.market) * abs(l.qty) * px, "slippage": 0.0}
@@ -305,11 +414,15 @@ class PaperEngine:
         self.refresh()
         self.settle_due(now)
         self.margin_checks(now)
+        if self.pending:
+            self.process_pending(now)
         for p in list(self.positions):
             r = self.s.exit_reason(self.mkt, now, p)
             if r:
-                self.close(p, now, r)
-        for cand, n in self.s.select(self.mkt, now, self.positions, self.equity(), self.state["cash"]):
+                self.request_close(p, now, r)
+        pend = [(o["cand"], o["notional"]) for o in self.pending if o["kind"] == "open"]
+        reserved = sum(o["need"] for o in self.pending if o["kind"] == "open")
+        for cand, n in self.s.select(self.mkt, now, self.positions, self.equity(), self.state["cash"] - reserved, pend):
             self.open(cand, n, now)
         self.state["equity_curve"].append([now, self.equity()])
         self.state["equity_curve"] = self.state["equity_curve"][-5000:]
@@ -334,6 +447,9 @@ class PaperEngine:
             if self.stop:
                 break
             self.sleep(interval_s)
+        for o in self.pending:             # resting paper orders do not outlive the session
+            self._log_maker(self.clock(), "cancelled_session_end", o["cand"]["key"] if o["kind"] == "open" else o["pos"].meta.get("key"))
+        self.pending = []
         sess["end"] = self.clock()
         sess["stopped_by_signal"] = self.stop
         self.state["sessions"].append(sess)

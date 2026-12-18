@@ -24,6 +24,14 @@ forecasters. Each tick (default 60 s):
 3. Margin checks per venue account (liquidation and warnings).
 4. Strategy exits, then entries; fills walk the live book (`fill.walk`), with
    taker fees and latency; the second leg matches the first leg's fill.
+   With `execution: maker_taker` the cheaper leg instead rests at the live
+   best bid (buy) / best ask (sell) and fills only when a later tick's
+   opposite quote trades through it by `through_bps`, then with
+   `fill_prob`; the maker fill is capped to the depth the hedge leg can take
+   in the live book, and the hedge walks the book. Unfilled entries expire
+   after `timeout_h`; risk exits are taker. Resting orders are held in memory
+   and logged to `state["maker_orders"]`; they are cancelled when the session
+   ends (not carried across sessions).
 5. Save state atomically to `state/paper/state.json`.
 
 SIGINT/SIGTERM (including a cancelled workflow) finish the tick and save.

@@ -42,7 +42,10 @@ service. Code: `fundarb/learning.py`, `fundarb/research.py`.
 H-FEE-1/2, H-REV-1/2/3, H-EXIT-1, H-FC-1, H-BAS-1, H-LIQ-1, H-SIZE-1,
 H-NOTRADE-1, H-NOTRADE-2 (`research.HYPOTHESES`). H-NOTRADE-2 (30-day hold,
 6% hurdle) was added after the real-data finding that baselines never trade
-in a low-funding regime.
+in a low-funding regime. H-EXEC-1 (maker-taker execution; addresses
+`excessive_fees`, `no_trades`, `negative_net`) and H-FC-2 (forecast shrink
+0.5 toward the 90-day mean; addresses `forecast_error`) were added with the
+execution and shrinkage models.
 
 ## Paper sessions
 

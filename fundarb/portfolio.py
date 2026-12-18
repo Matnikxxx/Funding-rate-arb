@@ -12,8 +12,10 @@ def capital_need(c: dict, notional: float, leverage: float) -> float:
     return 2 * notional / leverage * 1.5                      # two perp margins with buffer
 
 
-def allocate(cands: list[dict], equity: float, free_cash: float, open_positions: list, limits: dict, leverage: float) -> list[tuple[dict, float]]:
-    """Returns [(candidate, notional)]. Existing positions count against every limit."""
+def allocate(cands: list[dict], equity: float, free_cash: float, open_positions: list, limits: dict, leverage: float,
+             pending=()) -> list[tuple[dict, float]]:
+    """Returns [(candidate, notional)]. Existing positions and resting (pending) entry orders count against every limit.
+    pending: [(candidate, notional)] of entries whose maker order has not filled yet (their capital is already reserved)."""
     asset_used, ex_used = defaultdict(float), defaultdict(float)
     keys_open = set()
     for p in open_positions:
@@ -22,7 +24,12 @@ def allocate(cands: list[dict], equity: float, free_cash: float, open_positions:
         for l in p.legs:
             ex_used[l.exchange] += abs(l.qty) * l.entry_mid
         keys_open.add(p.meta.get("key"))
-    slots = limits["max_positions"] - len(open_positions)
+    for c, n in pending:
+        asset_used[c["asset"]] += n
+        for ex in c["exchanges"]:
+            ex_used[ex] += n
+        keys_open.add(c["key"])
+    slots = limits["max_positions"] - len(open_positions) - len(pending)
     out = []
     for c in sorted(cands, key=lambda c: c["score"], reverse=True):
         if slots <= 0:
@@ -33,8 +40,8 @@ def allocate(cands: list[dict], equity: float, free_cash: float, open_positions:
         n = min(n, limits["max_asset_pct"] * equity - asset_used[c["asset"]])
         for ex in c["exchanges"]:
             n = min(n, limits["max_exchange_pct"] * equity - ex_used[ex])
-        while n > 0 and capital_need(c, n, leverage) > free_cash:
-            n = free_cash / (capital_need(c, 1.0, leverage))
+        if n > 0 and capital_need(c, n, leverage) > free_cash:   # need is linear in n; a while-loop here never ended on float ulps
+            n = free_cash / capital_need(c, 1.0, leverage) * (1 - 1e-12)
         if n < limits.get("min_notional", 10):
             continue
         out.append((c, n))

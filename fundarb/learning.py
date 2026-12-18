@@ -12,8 +12,8 @@ from .versioning import RESEARCH, now_iso
 
 CATEGORIES = {
     "funding_reversal": ("Funding turned against the position after entry.", ["H-REV-1", "H-EXIT-1", "H-REV-3"]),
-    "forecast_error": ("Realised funding far from the entry forecast.", ["H-FC-1", "H-REV-2", "H-REV-3"]),
-    "excessive_fees": ("Round-trip costs exceeded the funding earned.", ["H-FEE-1", "H-FEE-2"]),
+    "forecast_error": ("Realised funding far from the entry forecast.", ["H-FC-1", "H-FC-2", "H-REV-2", "H-REV-3"]),
+    "excessive_fees": ("Round-trip costs exceeded the funding earned.", ["H-FEE-1", "H-FEE-2", "H-EXEC-1", "H-COMBO-1"]),
     "basis_divergence": ("Price/basis P&L between legs offset the funding.", ["H-BAS-1"]),
     "liquidation": ("A leg was liquidated (margin ran out on one venue).", ["H-LIQ-1"]),
     "poor_sizing": ("Orders hit the liquidity cap or were too small to place.", ["H-SIZE-1"]),
@@ -22,8 +22,8 @@ CATEGORIES = {
     "data_quality": ("Gaps in the history used for decisions.", []),
     "rule_violation": ("Residual directional exposure beyond tolerance (hedge mismatch).", ["H-SIZE-1"]),
     "backtest_bug": ("Accounting identity broken: equity change != sum of trade P&L.", []),
-    "no_trades": ("The strategy never found an entry meeting its rules.", ["H-NOTRADE-1", "H-NOTRADE-2", "H-FEE-2"]),
-    "negative_net": ("Strategy lost money overall after costs.", ["H-FEE-1", "H-REV-1"]),
+    "no_trades": ("The strategy never found an entry meeting its rules.", ["H-COMBO-1", "H-NOTRADE-1", "H-NOTRADE-2", "H-FEE-2", "H-EXEC-1"]),
+    "negative_net": ("Strategy lost money overall after costs.", ["H-FEE-1", "H-REV-1", "H-EXEC-1"]),
 }
 
 

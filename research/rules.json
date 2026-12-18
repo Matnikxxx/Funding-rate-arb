@@ -406,6 +406,33 @@
    ]
   },
   {
+   "id": "FR-COST-03",
+   "text": "Optional maker-taker execution: one leg rests at the touch and fills only when a later bar (backtest) or the live opposite quote (paper) trades through it, with a queue-fill probability; the other leg is hedged with a taker order on fill, capped to hedgeable depth. Unfilled entries expire free; discretionary exits fall back to taker on timeout; risk exits are always taker.",
+   "source": "\u00a77, \u00a710 (extension)",
+   "implementation": [
+    "fundarb/execution.py",
+    "fundarb/backtest/engine.py::Engine.process_pending",
+    "fundarb/paper.py::PaperEngine.process_pending"
+   ],
+   "tests": [
+    "tests/test_execution_shrink.py::test_maker_taker_backtest_fills_causally_and_keeps_accounting",
+    "tests/test_execution_shrink.py::test_unfilled_entries_expire_at_no_cost_and_release_capital",
+    "tests/test_paper.py::test_paper_maker_entry_waits_for_trade_through_then_hedges"
+   ]
+  },
+  {
+   "id": "FR-FC-02",
+   "text": "Optional forecast shrinkage: blend the forecast toward the series' long-run settled mean (shrink_prior_h) with weight forecast_shrink.",
+   "source": "\u00a76 (extension)",
+   "implementation": [
+    "fundarb/forecast.py::shrink",
+    "fundarb/strategies.py::FundingStrategy.fc"
+   ],
+   "tests": [
+    "tests/test_execution_shrink.py::test_strategy_shrinkage_pulls_forecast_toward_long_run_mean"
+   ]
+  },
+  {
    "id": "FR-DATA-01",
    "text": "Store UTC timestamps with provenance (exchange_api / reconstructed / simulated / synthetic); never fill gaps.",
    "source": "\u00a79",
