@@ -1,0 +1,42 @@
+{
+  "_doc": "Single configuration file. Every cost/margin value here is an ASSUMPTION unless marked verified in docs/research/funding_market_mechanics.md. Override any key at run time with --set a.b=value.",
+  "universe": {
+    "assets": ["BTC", "ETH", "SOL", "XRP", "DOGE"],
+    "exchanges": ["binance", "okx", "hyperliquid", "gate", "bitget", "kucoin", "bybit", "kraken"],
+    "quote_preference": ["USDT", "USDC", "USD"]
+  },
+  "fees": {},
+  "costs": {
+    "default_half_spread_bps": {"BTC": 0.5, "ETH": 0.7, "SOL": 1.5, "XRP": 2.0, "DOGE": 2.5, "_other": 4.0},
+    "impact_bps_per_pct_of_hourly_volume": 2.0,
+    "max_participation": 0.05,
+    "latency_ms": 500,
+    "latency_vol_multiple": 1.0,
+    "missed_fill_prob": 0.01,
+    "use_maker": false
+  },
+  "borrow": {
+    "_doc": "Spot borrow APR for shorting spot (negative-funding spot-perp). UNVERIFIED assumption: exchange margin rates vary hourly and availability is not guaranteed.",
+    "apr": {"BTC": 0.05, "ETH": 0.06, "SOL": 0.15, "XRP": 0.15, "DOGE": 0.2, "_other": 0.3},
+    "available": {"BTC": true, "ETH": true, "SOL": true, "XRP": true, "DOGE": true, "_other": false}
+  },
+  "margin": {
+    "mode": "isolated",
+    "leverage": 3.0,
+    "mmr_tiers": [[50000, 0.004], [250000, 0.005], [1000000, 0.01], [5000000, 0.025], [1e18, 0.05]],
+    "alt_mmr_multiplier": 2.0,
+    "liquidation_fee": 0.005,
+    "topup_trigger_ratio": 2.0,
+    "topup_target_ratio": 4.0,
+    "transfer_delay_h": 1,
+    "transfer_fee_usd": 1.0,
+    "spot_collateral_haircut": 0.1
+  },
+  "settlement": {"buffer_s": 60},
+  "backtest": {"capital": 10000, "start": null, "end": null, "seed": 7, "outage_prob_per_hour": 0.0, "decision_every_h": 1},
+  "scanner": {"horizon_h": 72, "min_volume_24h_usd": 5000000, "max_spread_bps": 10, "max_basis_bps": 50, "stale_after_s": 120,
+              "notional_usd": 10000, "max_liq_move_pct": 0.15},
+  "paper": {"capital": 10000, "interval_s": 60, "max_positions": 4, "strategy": "portfolio"},
+  "portfolio": {"max_positions": 6, "max_position_pct": 0.25, "max_asset_pct": 0.4, "max_exchange_pct": 0.5, "min_score": 0.0},
+  "data": {"dir": "data", "history_days": 365}
+}

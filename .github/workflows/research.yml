@@ -1,0 +1,33 @@
+name: 5. Research cycle
+# The learning loop: reads every previous experiment/failure/lesson, tests the next hypothesis, records the outcome.
+on:
+  workflow_dispatch:
+    inputs:
+      families: {description: "Families or all", type: string, default: "all"}
+      cycles: {description: "Hypotheses to test per family", type: string, default: "1"}
+      collect_days: {description: "Refresh history first (days, 0 = use stored data)", type: string, default: "0"}
+      folds: {description: "Walk-forward folds", type: string, default: "4"}
+permissions:
+  contents: write
+concurrency:
+  group: fundarb-research-writer
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: scripts/state_branch.sh pull
+      - env: {D: "${{ inputs.collect_days }}"}
+        run: if [ "$D" != "0" ]; then python -m fundarb collect --days "$D"; fi
+      - env: {F: "${{ inputs.families }}", C: "${{ inputs.cycles }}", K: "${{ inputs.folds }}"}
+        run: python -m fundarb research --families "$F" --cycles "$C" --folds "$K"
+      - name: Persist state (also on failure/cancel)
+        if: always()
+        run: scripts/state_branch.sh push "${{ github.workflow }} run ${{ github.run_id }}"

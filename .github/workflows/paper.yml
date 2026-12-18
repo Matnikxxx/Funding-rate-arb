@@ -1,0 +1,39 @@
+name: 7. Start paper trading
+# PAPER ONLY: simulated fills on live public order books. Bounded run; stop early with "Stop scanner / paper trading".
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: {description: "Run time in minutes (max 340)", type: string, default: "60"}
+      interval: {description: "Seconds between ticks", type: string, default: "60"}
+      family: {description: "Strategy family (its current validated version, else baseline)", type: string, default: "portfolio"}
+      exchanges: {description: "Comma separated", type: string, default: "okx,hyperliquid,gate,bitget,kucoin"}
+      assets: {description: "Comma separated (empty = universe)", type: string, default: ""}
+      reset: {description: "Discard saved paper account", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency:
+  group: fundarb-paper
+  cancel-in-progress: false
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: scripts/state_branch.sh pull
+      - name: Paper trade (bounded)
+        env: {M: "${{ inputs.minutes }}", I: "${{ inputs.interval }}", F: "${{ inputs.family }}", EX: "${{ inputs.exchanges }}", AS: "${{ inputs.assets }}", R: "${{ inputs.reset }}"}
+        run: |
+          set -- --minutes "$M" --interval "$I" --family "$F"
+          [ -n "$EX" ] && set -- "$@" --exchanges "$EX"
+          [ -n "$AS" ] && set -- "$@" --assets "$AS"
+          [ "$R" = "true" ] && set -- "$@" --reset
+          python -m fundarb paper "$@"
+      - name: Persist state (also on failure/cancel)
+        if: always()
+        run: scripts/state_branch.sh push "${{ github.workflow }} run ${{ github.run_id }}" "state data results reports"

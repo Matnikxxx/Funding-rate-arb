@@ -1,0 +1,35 @@
+name: 3. Start funding scanner
+# Bounded live scan loop (public data only). Stop it early with the "Stop scanner / paper trading" workflow or the
+# Cancel button; results scanned so far are persisted either way.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: {description: "Run time in minutes (0 = single scan, max 340)", type: string, default: "30"}
+      interval: {description: "Seconds between scans", type: string, default: "120"}
+      exchanges: {description: "Comma separated (empty = all configured)", type: string, default: ""}
+      assets: {description: "Comma separated (empty = universe)", type: string, default: ""}
+      refresh_history_days: {description: "Refresh settled-funding history first (days, 0 = skip)", type: string, default: "30"}
+permissions:
+  contents: write
+concurrency:
+  group: fundarb-scanner
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: scripts/state_branch.sh pull
+      - env: {EX: "${{ inputs.exchanges }}", AS: "${{ inputs.assets }}", D: "${{ inputs.refresh_history_days }}"}
+        run: if [ "$D" != "0" ]; then python -m fundarb collect --no-spot --days "$D" ${EX:+--exchanges "$EX"} ${AS:+--assets "$AS"}; fi
+      - env: {EX: "${{ inputs.exchanges }}", AS: "${{ inputs.assets }}", M: "${{ inputs.minutes }}", I: "${{ inputs.interval }}"}
+        run: python -m fundarb scan --minutes "$M" --interval "$I" ${EX:+--exchanges "$EX"} ${AS:+--assets "$AS"}
+      - name: Persist state (also on failure/cancel)
+        if: always()
+        run: scripts/state_branch.sh push "${{ github.workflow }} run ${{ github.run_id }}" "data results"

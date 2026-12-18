@@ -1,0 +1,42 @@
+name: 4. Historical backtest
+on:
+  workflow_dispatch:
+    inputs:
+      families: {description: "spot_perp,perp_perp,mean_reversion,momentum,portfolio,adaptive or all", type: string, default: "all"}
+      collect_days: {description: "Collect/refresh history first (days, 0 = use stored data)", type: string, default: "0"}
+      exchanges: {description: "Comma separated (empty = all configured)", type: string, default: ""}
+      assets: {description: "Comma separated (empty = universe)", type: string, default: ""}
+      start: {description: "Start date YYYY-MM-DD (empty = all data)", type: string, default: ""}
+      end: {description: "End date YYYY-MM-DD", type: string, default: ""}
+      validate: {description: "Also run full validation (walk-forward, sensitivity, gates)", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency:
+  group: fundarb-research-writer
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: scripts/state_branch.sh pull
+      - env: {EX: "${{ inputs.exchanges }}", AS: "${{ inputs.assets }}", D: "${{ inputs.collect_days }}"}
+        run: if [ "$D" != "0" ]; then python -m fundarb collect --days "$D" ${EX:+--exchanges "$EX"} ${AS:+--assets "$AS"}; fi
+      - env: {F: "${{ inputs.families }}", EX: "${{ inputs.exchanges }}", AS: "${{ inputs.assets }}", S: "${{ inputs.start }}", E: "${{ inputs.end }}"}
+        run: python -m fundarb backtest --families "$F" ${EX:+--exchanges "$EX"} ${AS:+--assets "$AS"} ${S:+--start "$S"} ${E:+--end "$E"}
+      - if: inputs.validate
+        env: {F: "${{ inputs.families }}", EX: "${{ inputs.exchanges }}", AS: "${{ inputs.assets }}"}
+        run: python -m fundarb validate --families "$F" ${EX:+--exchanges "$EX"} ${AS:+--assets "$AS"}
+      - run: python -m fundarb stress
+      - name: Persist state (also on failure/cancel)
+        if: always()
+        run: scripts/state_branch.sh push "${{ github.workflow }} run ${{ github.run_id }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: backtests, path: "results/backtests\nreports", retention-days: 30, if-no-files-found: ignore}

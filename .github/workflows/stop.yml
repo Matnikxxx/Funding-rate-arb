@@ -1,0 +1,32 @@
+name: Stop scanner / paper trading
+# Cancels in-progress runs of the chosen workflow. The cancelled job's `if: always()` step still saves its state.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to stop"
+        type: choice
+        options: [scanner, paper, both]
+        default: both
+permissions:
+  actions: write
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.target }}
+          REPO: ${{ github.repository }}
+        run: |
+          files=""
+          [ "$TARGET" != "paper" ] && files="$files scanner.yml"
+          [ "$TARGET" != "scanner" ] && files="$files paper.yml"
+          for f in $files; do
+            for status in in_progress queued; do
+              for id in $(gh api "repos/$REPO/actions/workflows/$f/runs?status=$status&per_page=50" --jq '.workflow_runs[].id'); do
+                echo "cancelling $f run $id"; gh api -X POST "repos/$REPO/actions/runs/$id/cancel" || true
+              done
+            done
+          done

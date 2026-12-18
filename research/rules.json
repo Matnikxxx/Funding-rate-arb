@@ -1,0 +1,481 @@
+{
+ "source": "docs/strategies/ORIGINAL_SPECIFICATION.md",
+ "note": "No funding-rate strategy notes existed in this or the user's other repositories at audit time; rules are extracted from the master specification.",
+ "rules": [
+  {
+   "id": "FR-MECH-01",
+   "text": "Sign convention: rate > 0 longs pay shorts; rate < 0 shorts pay longs. Verified per venue (all supported venues use it).",
+   "source": "\u00a75 Funding direction",
+   "implementation": [
+    "fundarb/mechanics.py::payment"
+   ],
+   "tests": [
+    "tests/test_mechanics.py::test_direction_positive_rate_longs_pay_shorts"
+   ]
+  },
+  {
+   "id": "FR-MECH-02",
+   "text": "Normalise rates to hourly / 8h / daily / APR equivalents by each contract's own interval before comparing.",
+   "source": "\u00a75 Funding normalisation",
+   "implementation": [
+    "fundarb/mechanics.py::normalise"
+   ],
+   "tests": [
+    "tests/test_mechanics.py::test_interval_normalisation_4h_vs_8h"
+   ]
+  },
+  {
+   "id": "FR-MECH-03",
+   "text": "Linear payment = qty(base) x reference price x rate; inverse payment = contracts x face / price x rate in coin.",
+   "source": "\u00a75 Funding payment calculation",
+   "implementation": [
+    "fundarb/mechanics.py::payment"
+   ],
+   "tests": [
+    "tests/test_mechanics.py::test_inverse_contract_pays_in_coin"
+   ]
+  },
+  {
+   "id": "FR-MECH-04",
+   "text": "Pay funding only to positions that qualify at the settlement timestamp; receipts need the position to clearly span settlement (buffer), payments are assumed whenever the position might have been open.",
+   "source": "\u00a75 Settlement timing",
+   "implementation": [
+    "fundarb/mechanics.py::qualifies",
+    "fundarb/backtest/engine.py::Engine.settle"
+   ],
+   "tests": [
+    "tests/test_mechanics.py::test_qualification_is_conservative_near_boundaries"
+   ]
+  },
+  {
+   "id": "FR-MECH-05",
+   "text": "Distinguish settled, projected (predicted / current-period), normalised and estimated funding; projected funding is never income.",
+   "source": "\u00a75 Funding normalisation",
+   "implementation": [
+    "fundarb/models.py::FundingSnapshot",
+    "fundarb/paper.py::PaperEngine.settle_due"
+   ],
+   "tests": [
+    "tests/test_paper.py::test_paper_opens_hedged_position_and_settles_real_rate"
+   ]
+  },
+  {
+   "id": "FR-MECH-06",
+   "text": "Use the venue's funding reference price (mark, or oracle on Hyperliquid) for funding notional.",
+   "source": "\u00a75 Funding payment calculation",
+   "implementation": [
+    "fundarb/scanner.py::expected_leg",
+    "fundarb/exchanges/hyperliquid.py"
+   ],
+   "tests": [
+    "tests/test_exchanges.py::test_hyperliquid_hourly_oracle_based"
+   ]
+  },
+  {
+   "id": "FR-MECH-07",
+   "text": "Respect funding caps/floors where published.",
+   "source": "\u00a75 (caps and floors)",
+   "implementation": [
+    "fundarb/mechanics.py::clamp",
+    "fundarb/models.py::ContractSpec"
+   ],
+   "tests": [
+    "tests/test_mechanics.py::test_clamp_cap_floor"
+   ]
+  },
+  {
+   "id": "FR-SP-01",
+   "text": "Spot-perp positive funding: buy spot, short an equal BASE quantity of the perpetual; receive funding while it stays positive.",
+   "source": "\u00a74A",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.candidates"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_funding_only_at_settlement_events_and_per_leg"
+   ]
+  },
+  {
+   "id": "FR-SP-02",
+   "text": "Spot-perp negative funding: short spot only where borrowing is available, charge borrow cost; disabled by default.",
+   "source": "\u00a74A",
+   "implementation": [
+    "fundarb/strategies.py::DEFAULTS",
+    "fundarb/costs.py::borrow_cost"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_spot_short_negative_funding_pays_borrow"
+   ]
+  },
+  {
+   "id": "FR-SP-03",
+   "text": "Do not assume the two legs offset all risk: track basis P&L separately and stop on basis divergence.",
+   "source": "\u00a74A",
+   "implementation": [
+    "fundarb/positions.py::Leg.basis_pnl",
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_accounting_identity_and_costs"
+   ]
+  },
+  {
+   "id": "FR-PP-01",
+   "text": "Perp-perp: short the venue whose expected funding for a short is larger, long the other, matched in base units.",
+   "source": "\u00a74B",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.candidates",
+    "fundarb/scanner.py::evaluate_perp_perp"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_negative_funding_flips_perp_perp_direction_and_pays_less"
+   ]
+  },
+  {
+   "id": "FR-PP-02",
+   "text": "Net funding = funding received - funding paid - costs, computed settlement by settlement on each venue's own schedule, not by subtracting displayed percentages.",
+   "source": "\u00a74B",
+   "implementation": [
+    "fundarb/scanner.py::expected_leg",
+    "fundarb/mechanics.py::leg_expected_funding"
+   ],
+   "tests": [
+    "tests/test_scanner_margin_forecast.py::test_perp_perp_uses_real_settlement_counts"
+   ]
+  },
+  {
+   "id": "FR-PP-03",
+   "text": "Equal dollar notional is not matched exposure: legs are matched in base units after lot rounding; residual exposure is measured.",
+   "source": "\u00a710 Critical backtesting rules",
+   "implementation": [
+    "fundarb/backtest/engine.py::Engine.open_position"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_partial_fill_liquidity_cap_and_matching"
+   ]
+  },
+  {
+   "id": "FR-MR-01",
+   "text": "Mean-reversion family: enter only when the receiving leg's latest settled funding is extreme (z >= z_entry).",
+   "source": "\u00a74C",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._filter_ok"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-MR-02",
+   "text": "Mean-reversion family: exit when z falls below z_exit (funding normalised).",
+   "source": "\u00a74C",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-MO-01",
+   "text": "Momentum family: enter only after a streak of same-sign settlements with a non-adverse trend.",
+   "source": "\u00a74D",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._filter_ok"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-MO-02",
+   "text": "Momentum family: exit on the first sign flip; never assume rising funding keeps rising.",
+   "source": "\u00a74D",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-PF-01",
+   "text": "Portfolio: rank candidates by risk-adjusted expected net return (score), never by headline APR.",
+   "source": "\u00a74E, \u00a77, \u00a716",
+   "implementation": [
+    "fundarb/portfolio.py::allocate",
+    "fundarb/scanner.py::_finish"
+   ],
+   "tests": [
+    "tests/test_scanner_margin_forecast.py::test_scan_ranks_by_score_not_apr"
+   ]
+  },
+  {
+   "id": "FR-PF-02",
+   "text": "Portfolio limits: max positions, max position, asset and exchange share of equity; capital needs include margin buffers.",
+   "source": "\u00a74E, \u00a716",
+   "implementation": [
+    "fundarb/portfolio.py::allocate"
+   ],
+   "tests": [
+    "tests/test_scanner_margin_forecast.py::test_portfolio_allocation_respects_limits"
+   ]
+  },
+  {
+   "id": "FR-AD-01",
+   "text": "Adaptive family: entry hurdle scales with volatility relative to its longer-run level.",
+   "source": "\u00a74F",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._hurdle"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-AD-02",
+   "text": "Adaptive family: costlier venues need more expected edge (hurdle adds half the amortised round-trip cost).",
+   "source": "\u00a74F",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._hurdle"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-EN-01",
+   "text": "Enter only if expected NET carry APR (after round-trip costs amortised over the horizon) >= entry_min_apr.",
+   "source": "\u00a77 Profitability requirements",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._cand"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_no_trade_when_costs_exceed_funding"
+   ]
+  },
+  {
+   "id": "FR-EN-02",
+   "text": "Costs are amortised over an explicit expected holding horizon.",
+   "source": "\u00a77",
+   "implementation": [
+    "fundarb/strategies.py::DEFAULTS"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-EN-03",
+   "text": "Break-even: settlements on the receiving leg needed to recover open+close costs must be <= max_breakeven_settlements.",
+   "source": "\u00a77 break-even holding period",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._cand",
+    "fundarb/mechanics.py::break_even_settlements"
+   ],
+   "tests": [
+    "tests/test_mechanics.py::test_break_even"
+   ]
+  },
+  {
+   "id": "FR-EN-04",
+   "text": "Sign persistence over the lookback must be >= min_persistence (for perp-perp: persistence of the differential).",
+   "source": "\u00a74C/D persistence",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._diff_persistence"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_different_settlement_intervals_counted_separately"
+   ]
+  },
+  {
+   "id": "FR-EX-01",
+   "text": "Exit when forecast carry falls below exit_apr (after the minimum hold).",
+   "source": "\u00a74",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-EX-02",
+   "text": "Exit after max_hold_h.",
+   "source": "\u00a74",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-EX-03",
+   "text": "Minimum hold to avoid churning costs; risk exits (liquidation, basis stop) ignore it.",
+   "source": "\u00a77",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-EX-04",
+   "text": "Re-entry cooldown on the same pair after an exit (added after churn was found in testing, see lessons).",
+   "source": "\u00a712 learning (engine finding)",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy._cand"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-RK-01",
+   "text": "Leverage is explicit and each venue's margin account is modelled independently.",
+   "source": "\u00a711",
+   "implementation": [
+    "fundarb/margin.py",
+    "fundarb/backtest/engine.py::Engine.margin_step"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_one_leg_liquidation_on_price_gap"
+   ]
+  },
+  {
+   "id": "FR-RK-02",
+   "text": "Liquidation is checked at intra-bar worst prices; one leg can be liquidated while the other stays open; the orphan leg is closed.",
+   "source": "\u00a711",
+   "implementation": [
+    "fundarb/margin.py::check_isolated",
+    "fundarb/strategies.py::FundingStrategy.exit_reason"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_one_leg_liquidation_on_price_gap"
+   ]
+  },
+  {
+   "id": "FR-RK-03",
+   "text": "Spot-perp basis: no entry beyond entry_max_basis_bps; exit beyond basis_stop_bps.",
+   "source": "\u00a74A, \u00a77 excessive basis risk",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.candidates"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-RK-04",
+   "text": "Collateral top-ups between venues are delayed and cost a fee (no instant transfers).",
+   "source": "\u00a711",
+   "implementation": [
+    "fundarb/backtest/engine.py::Engine.margin_step"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-BT-01",
+   "text": "Backtests are causal: decisions use only data printed by the decision time.",
+   "source": "\u00a710 Critical backtesting rules",
+   "implementation": [
+    "fundarb/backtest/data.py",
+    "fundarb/backtest/engine.py"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_no_lookahead_future_changes_do_not_affect_past_decisions"
+   ]
+  },
+  {
+   "id": "FR-BT-02",
+   "text": "Historical projected rates are not reconstructible from public APIs: backtest decisions use settled history only.",
+   "source": "\u00a710",
+   "implementation": [
+    "fundarb/strategies.py::FundingStrategy.fc"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-BT-03",
+   "text": "Simulate actual settled funding events per leg with the rate and reference price at that settlement.",
+   "source": "\u00a710",
+   "implementation": [
+    "fundarb/backtest/engine.py::Engine.settle"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_each_credited_payment_equals_qty_price_rate_at_settlement"
+   ]
+  },
+  {
+   "id": "FR-COST-01",
+   "text": "All costs: taker fees both legs both ways, half-spread, size impact, latency drift, borrow, transfer fees, liquidation fees.",
+   "source": "\u00a77, \u00a710",
+   "implementation": [
+    "fundarb/costs.py"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_accounting_identity_and_costs"
+   ]
+  },
+  {
+   "id": "FR-COST-02",
+   "text": "Partial fills (participation cap), missed fills and venue outages are simulated; a failed second leg unwinds the first.",
+   "source": "\u00a710",
+   "implementation": [
+    "fundarb/backtest/engine.py::Broker"
+   ],
+   "tests": [
+    "tests/test_backtest.py::test_outages_and_missed_fills_are_handled"
+   ]
+  },
+  {
+   "id": "FR-DATA-01",
+   "text": "Store UTC timestamps with provenance (exchange_api / reconstructed / simulated / synthetic); never fill gaps.",
+   "source": "\u00a79",
+   "implementation": [
+    "fundarb/store.py"
+   ],
+   "tests": []
+  },
+  {
+   "id": "FR-VAL-01",
+   "text": "Promotion requires all 8 gates (correctness, costs, data quality, OOS, walk-forward, risk, sensitivity, vs baseline).",
+   "source": "\u00a713",
+   "implementation": [
+    "fundarb/validation.py::gates",
+    "fundarb/versioning.py::Versions.transition"
+   ],
+   "tests": [
+    "tests/test_learning_versioning.py::test_version_transitions_and_promotion_requires_gates"
+   ]
+  },
+  {
+   "id": "FR-VAL-02",
+   "text": "Baselines are immutable and hash-locked; unsuccessful experiments are kept.",
+   "source": "\u00a713",
+   "implementation": [
+    "fundarb/versioning.py"
+   ],
+   "tests": [
+    "tests/test_learning_versioning.py::test_baseline_tampering_detected_and_immutable"
+   ]
+  },
+  {
+   "id": "FR-SAFE-01",
+   "text": "Paper trading only: no order endpoints, keys, signing, withdrawals or transfers anywhere.",
+   "source": "\u00a71 Absolute restriction",
+   "implementation": [
+    "fundarb/exchanges/base.py"
+   ],
+   "tests": [
+    "tests/test_safety_platform.py::test_no_live_trading_code_paths"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "C-01",
+   "rules": [
+    "FR-MECH-05",
+    "\u00a710 'use the projected rate available at the historical decision timestamp if reliable historical records exist'"
+   ],
+   "conflict": "The spec asks to use historical projected rates where reliable records exist, but no supported venue publishes history of its projected rate; only settled rates are available.",
+   "resolution": "Documented, not silently chosen: backtests use settled history only (FR-BT-02). Paper trading records live projections and compares them with the settled outcome."
+  },
+  {
+   "id": "C-02",
+   "rules": [
+    "FR-SP-02",
+    "\u00a74A 'investigate short spot / long perp'"
+   ],
+   "conflict": "Negative-funding spot shorts need margin borrowing, whose rate/availability history is not public.",
+   "resolution": "Implemented behind allow_short_spot (default off) with configured, UNVERIFIED borrow APRs; labelled as an assumption."
+  },
+  {
+   "id": "C-03",
+   "rules": [
+    "\u00a718 'start/stop funding scanner'",
+    "Crypto-arb rule 'no scheduled or 24/7 workflows'"
+   ],
+   "conflict": "A 'start' control implies a long-running service; GitHub Actions jobs are bounded (max ~6h) and the reused project forbids 24/7 workflows.",
+   "resolution": "Start = bounded manual run (minutes input); Stop = workflow that cancels in-progress runs; state persisted on cancel."
+  }
+ ]
+}

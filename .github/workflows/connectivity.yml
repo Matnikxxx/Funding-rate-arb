@@ -1,0 +1,30 @@
+name: 1. Exchange connectivity
+# Real public-endpoint test (REST + WebSocket). Results are recorded exactly as observed; GitHub-hosted runners are in
+# the US, so venues that block US IPs (Binance fapi, Bybit) are expected to report geo_blocked.
+on:
+  workflow_dispatch:
+    inputs:
+      exchanges: {description: "Comma separated (empty = all configured)", type: string, default: ""}
+      ws_seconds: {description: "WebSocket test seconds per exchange", type: string, default: "10"}
+permissions:
+  contents: write
+concurrency:
+  group: fundarb-state-writer-connectivity
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: scripts/state_branch.sh pull
+      - env: {EX: "${{ inputs.exchanges }}", WS: "${{ inputs.ws_seconds }}"}
+        run: python -m fundarb connectivity --ws-seconds "$WS" ${EX:+--exchanges "$EX"}
+      - name: Persist state (also on failure/cancel)
+        if: always()
+        run: scripts/state_branch.sh push "${{ github.workflow }} run ${{ github.run_id }}" "results"

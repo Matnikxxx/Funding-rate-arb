@@ -1,0 +1,32 @@
+name: 8. Generate reports and dashboard
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fundarb-reports
+  cancel-in-progress: true
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: scripts/state_branch.sh pull
+      - run: python -m fundarb report --out site
+      - name: Publish dashboard to gh-pages branch (enable Pages -> Deploy from branch gh-pages to view it)
+        run: |
+          cd site
+          git init -q && git checkout -q -b gh-pages && touch .nojekyll && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "dashboard ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Persist state (also on failure/cancel)
+        if: always()
+        run: scripts/state_branch.sh push "${{ github.workflow }} run ${{ github.run_id }}" "reports"
+      - uses: actions/upload-artifact@v4
+        with: {name: dashboard, path: site, retention-days: 30}
