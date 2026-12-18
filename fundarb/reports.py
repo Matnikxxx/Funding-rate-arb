@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import glob
 import json
+import math
 import os
 import shutil
 
@@ -25,6 +26,16 @@ def _t(path):
         return open(path).read()
     except OSError:
         return None
+
+
+def _finite(x):
+    if isinstance(x, float):
+        return x if math.isfinite(x) else None
+    if isinstance(x, dict):
+        return {k: _finite(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_finite(v) for v in x]
+    return x
 
 
 def gather(cfg) -> dict:
@@ -66,6 +77,31 @@ def gather(cfg) -> dict:
     }
 
 
+def paper_vs_backtest(paper_state, rp, backtests):
+    """Per-day comparison of the paper account with the latest backtest of the same strategy version (or family)."""
+    if not paper_state or not paper_state.get("sessions"):
+        return None
+    ver = next((s.get("version") for s in reversed(paper_state["sessions"]) if s.get("version")), None)
+    fam = ver.split("-v")[0] if ver else None
+    bt = next((b for b in reversed(backtests) if b.get("version") == ver), None) or next((b for b in reversed(backtests) if b.get("family") == fam), None)
+    if not bt:
+        return {"version": ver, "backtest": None, "note": "no backtest of this family to compare with"}
+    curve = paper_state.get("equity_curve") or []
+    days_p = max((curve[-1][0] - curve[0][0]) / 86_400_000, 1e-9) if len(curve) > 1 else None
+    m = bt["metrics"]
+    days_b = m.get("days")
+
+    def per_day(v, d):
+        return v / d if isinstance(v, (int, float)) and d else None
+    row = lambda name, pv, bv: {"metric": name, "paper_per_day": per_day(pv, days_p), "backtest_per_day": per_day(bv, days_b)}
+    return {"version": ver, "backtest": bt["id"], "synthetic_backtest": bt.get("synthetic_data"), "paper_days": days_p, "backtest_days": days_b,
+            "rows": [row("net_pnl", rp["net_pnl"], m.get("net_profit")),
+                     row("funding_received", rp["funding_received"], m.get("total_funding_received")),
+                     row("funding_paid", rp["funding_paid"], m.get("total_funding_paid")),
+                     row("settlements", rp["settlements"], m.get("settlements"))],
+            "note": "Rates are per day of observed time; short paper sessions are not statistically comparable."}
+
+
 def write_reports(d):
     os.makedirs("reports", exist_ok=True)
     L = ["# Backtest report", "", f"Generated {d['generated']}. Net figures are after fees, slippage, borrow and liquidation losses.", "",
@@ -88,6 +124,9 @@ def write_reports(d):
         st, rp = d["paper"]["state"], d["paper"]["report"]
         P = ["# Paper trading report (SIMULATED - no real orders)", "", "```", json.dumps(rp, indent=1), "```", "", "## Funding events", "",
              "| Time (ms) | Position | Exchange | Rate | Source | Payment | Expected |", "|---|---|---|---|---|---|---|"]
+        cmp_ = paper_vs_backtest(st, rp, d["backtest_index"])
+        if cmp_:
+            P[5:5] = ["## Paper vs backtest", "", "```", json.dumps(cmp_, indent=1, default=str), "```", ""]
         for e in st["funding_events"][-200:]:
             P.append(f"| {e['ts']} | {e['position']} | {e['exchange']} | {e['rate']:.6f} | {e['rate_source']} | {e['payment']:.4f} | {e.get('expected_payment')} |")
         open("reports/paper_report.md", "w").write("\n".join(P) + "\n")
@@ -114,5 +153,7 @@ def build(cfg, out="site"):
     os.makedirs(os.path.join(out, "reports"), exist_ok=True)
     for p in glob.glob("reports/*"):
         shutil.copy(p, os.path.join(out, "reports"))
-    json.dump(d, open(os.path.join(out, "data.json"), "w"), default=str)
+    # browsers reject NaN/Infinity in JSON (e.g. an infinite break-even), so they become null
+    txt = json.dumps(d, default=str)
+    json.dump(_finite(json.loads(txt)), open(os.path.join(out, "data.json"), "w"), allow_nan=False)
     return {"site": out, "bytes": os.path.getsize(os.path.join(out, "data.json")), "reports": d["reports"]}

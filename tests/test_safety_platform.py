@@ -64,9 +64,10 @@ def test_dashboard_builds_from_records(tmp_path, monkeypatch):
     from tests import synth
     cfg = config.load()
     r = Engine(cfg, synth.dataset(), FundingStrategy({}, cfg)).run()
+    r["metrics"]["breakeven_probe"] = float("inf")        # non-finite values must not break the browser's JSON parser
     save_backtest("portfolio", "test", r)
     out = build(cfg, "site")
-    d = json.load(open("site/data.json"))
+    d = json.loads(open("site/data.json").read(), parse_constant=lambda c: pytest.fail(f"non-standard JSON constant {c}"))
     assert d["paper_only"] and d["backtests_latest"]["portfolio"]["synthetic_data"] is True
     assert d["versions"]["versions"] and d["docs"]
     assert os.path.exists("site/index.html") and os.path.exists("reports/backtest_report.md")

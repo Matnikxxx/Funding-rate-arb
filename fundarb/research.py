@@ -39,6 +39,9 @@ HYPOTHESES = {
                  "apply": lambda p: {"max_position_pct": round(p["max_position_pct"] * 0.6, 3)}},
     "H-NOTRADE-1": {"addresses": ["no_trades"], "desc": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
                     "apply": lambda p: {"entry_min_apr": round(p["entry_min_apr"] * 0.6, 4), "max_breakeven_settlements": p["max_breakeven_settlements"] + 3}},
+    "H-NOTRADE-2": {"addresses": ["no_trades"], "desc": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) "
+                                                         "and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+                    "apply": lambda p: {"horizon_h": 720, "min_hold_h": 168, "entry_min_apr": 0.06, "max_breakeven_settlements": 30}},
 }
 
 

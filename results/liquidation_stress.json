@@ -1,0 +1,695 @@
+{
+ "rows": [
+  {
+   "kind": "spot_perp",
+   "leverage": 1,
+   "approx_liq_move": null,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -299.99999999999716
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "spot_perp",
+   "leverage": 2,
+   "approx_liq_move": 0.4940239043824701,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -299.99999999999716
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "spot_perp",
+   "leverage": 3,
+   "approx_liq_move": 0.32802124833997337,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -299.99999999999716
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "spot_perp",
+   "leverage": 5,
+   "approx_liq_move": 0.19521912350597614,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -299.99999999999716
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "spot_perp",
+   "leverage": 10,
+   "approx_liq_move": 0.09561752988047822,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": -299.99999999999716
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "perp_perp",
+   "leverage": 1,
+   "approx_liq_move": null,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -1499.9999999999986
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "perp_perp",
+   "leverage": 2,
+   "approx_liq_move": 0.4940239043824701,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -1499.9999999999986
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "perp_perp",
+   "leverage": 3,
+   "approx_liq_move": 0.32802124833997337,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -1499.9999999999986
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "perp_perp",
+   "leverage": 5,
+   "approx_liq_move": 0.19521912350597614,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [
+      "exb:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": -1499.9999999999986
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [],
+     "one_leg_liquidated": false,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "perp_perp",
+   "leverage": 10,
+   "approx_liq_move": 0.09561752988047822,
+   "scenarios": [
+    {
+     "scenario": "gap_up_20pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_down_20pct",
+     "liquidated": [
+      "exb:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "gap_up_35pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "basis_divergence_perp_+3pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "one_venue_wick_+15pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": -1499.9999999999986
+    },
+    {
+     "scenario": "margin_requirement_x3_with_+15pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    },
+    {
+     "scenario": "collateral_depreciation_10pct_with_+15pct",
+     "liquidated": [
+      "exa:perp"
+     ],
+     "one_leg_liquidated": true,
+     "hedged_pnl_before_liquidation": 0.0
+    }
+   ]
+  }
+ ],
+ "cross_vs_isolated": [
+  {
+   "leverage": 1,
+   "move_up": 0.2,
+   "isolated_liquidated": false,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 1,
+   "move_up": 0.35,
+   "isolated_liquidated": false,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 1,
+   "move_up": 0.5,
+   "isolated_liquidated": false,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 1,
+   "move_up": 1.0,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 2,
+   "move_up": 0.2,
+   "isolated_liquidated": false,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 2,
+   "move_up": 0.35,
+   "isolated_liquidated": false,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 2,
+   "move_up": 0.5,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 2,
+   "move_up": 1.0,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 3,
+   "move_up": 0.2,
+   "isolated_liquidated": false,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 3,
+   "move_up": 0.35,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 3,
+   "move_up": 0.5,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 3,
+   "move_up": 1.0,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 5,
+   "move_up": 0.2,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 5,
+   "move_up": 0.35,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 5,
+   "move_up": 0.5,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 5,
+   "move_up": 1.0,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 10,
+   "move_up": 0.2,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 10,
+   "move_up": 0.35,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 10,
+   "move_up": 0.5,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  },
+  {
+   "leverage": 10,
+   "move_up": 1.0,
+   "isolated_liquidated": true,
+   "cross_liquidated": false
+  }
+ ],
+ "summary": {
+  "spot_perp@1x": [],
+  "spot_perp@2x": [],
+  "spot_perp@3x": [
+   "gap_up_35pct"
+  ],
+  "spot_perp@5x": [
+   "gap_up_20pct",
+   "gap_up_35pct"
+  ],
+  "spot_perp@10x": [
+   "gap_up_20pct",
+   "gap_up_35pct",
+   "basis_divergence_perp_+3pct",
+   "one_venue_wick_+15pct",
+   "margin_requirement_x3_with_+15pct",
+   "collateral_depreciation_10pct_with_+15pct"
+  ],
+  "perp_perp@1x": [],
+  "perp_perp@2x": [],
+  "perp_perp@3x": [
+   "gap_up_35pct"
+  ],
+  "perp_perp@5x": [
+   "gap_up_20pct",
+   "gap_down_20pct",
+   "gap_up_35pct"
+  ],
+  "perp_perp@10x": [
+   "gap_up_20pct",
+   "gap_down_20pct",
+   "gap_up_35pct",
+   "basis_divergence_perp_+3pct",
+   "one_venue_wick_+15pct",
+   "margin_requirement_x3_with_+15pct",
+   "collateral_depreciation_10pct_with_+15pct"
+  ]
+ },
+ "note": "One-leg liquidation turns a hedged position into a naked directional one; the funding differential does not make a position safe."
+}

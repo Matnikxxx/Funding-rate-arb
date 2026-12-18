@@ -176,7 +176,8 @@ class FundingStrategy:
         H = P["horizon_h"]
         net_apr = (edge * H - rt) / H * 8760
         be = rt / (edge * interval) if edge > 0 else math.inf
-        ok = (net_apr >= self._hurdle(mkt, ks[0], t, rt) and be <= P["max_breakeven_settlements"]
+        # limit is in 8h-equivalent settlements so 1h venues are not held to an 8x stricter bar
+        ok = (net_apr >= self._hurdle(mkt, ks[0], t, rt) and be * interval / 8 <= P["max_breakeven_settlements"]
               and persist >= P["min_persistence"] and self._filter_ok(fcs, sign))
         if not ok:
             return None

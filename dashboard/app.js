@@ -34,12 +34,18 @@ function lineChart(series, { yFmt = (v) => num(v, 0), title = "" } = {}) {
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" id="${id}"><g class="grid">`;
   s += ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/>`).join("") + `</g><g class="axis">`;
   s += ticks.map((t) => `<text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${esc(yFmt(t))}</text>`).join("");
-  s += [0, 0.5, 1].map((f) => { const v = x0 + f * (x1 - x0); return `<text x="${X(v)}" y="${H - 8}" text-anchor="${f === 0 ? "start" : f === 1 ? "end" : "middle"}">${new Date(v).toISOString().slice(0, 10)}</text>`; }).join("") + `</g>`;
+  s += [0, 0.5, 1].map((f) => { const v = x0 + f * (x1 - x0); return `<text x="${X(v)}" y="${H - 8}" text-anchor="${f === 0 ? "start" : f === 1 ? "end" : "middle"}">${x1 - x0 < 2 * 864e5 ? new Date(v).toISOString().slice(11, 16) + " UTC" : new Date(v).toISOString().slice(0, 10)}</text>`; }).join("") + `</g>`;
   series.forEach((sr, i) => {
     const d = sr.points.map((p, j) => (j ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
     s += `<path d="${d}" fill="none" stroke="var(${sr.color || SERIES[i]})" stroke-width="2" stroke-linejoin="round"/>`;
-    if (series.length > 1) { const last = sr.points[sr.points.length - 1]; s += `<text x="${X(last[0]) + 6}" y="${Y(last[1]) + 4}" class="axis" style="fill:var(--text-secondary);font-size:11px">${esc(sr.name)}</text>`; }
   });
+  if (series.length > 1) {   // end labels: series ending within 12px share one label so text never overlaps
+    const ends = series.map((sr) => { const p = sr.points[sr.points.length - 1]; return { x: X(p[0]), y: Y(p[1]), name: sr.name }; }).sort((a, b) => a.y - b.y);
+    const groups = [];
+    for (const e of ends) { const g = groups[groups.length - 1]; if (g && e.y - g.y < 12) g.names.push(e.name); else groups.push({ x: e.x, y: e.y, names: [e.name] }); }
+    let prev = -Infinity;
+    for (const g of groups) { const y = Math.max(g.y + 4, prev + 13); prev = y; s += `<text x="${g.x + 6}" y="${y}" class="axis" style="fill:var(--text-secondary);font-size:11px">${esc(g.names[0] + (g.names.length > 1 ? ` +${g.names.length - 1}` : ""))}</text>`; }
+  }
   s += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--text-secondary)" stroke-dasharray="3 3" visibility="hidden"/>`;
   s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
   const legend = series.length > 1 ? `<div class="legend">${series.map((sr, i) => `<span><i style="background:var(${sr.color || SERIES[i]})"></i>${esc(sr.name)}</span>`).join("")}</div>` : "";
@@ -209,7 +215,7 @@ function oppTable(o) {
     { h: "Type", f: (x) => esc(x.type) }, { h: "Asset", f: (x) => esc(x.asset) }, { h: "Exchange", f: (x) => esc(x.exchange) }, { h: "Side", f: (x) => esc(x.side) },
     { h: "Category", f: (x) => `<span class="pill ${x.actionable ? "good" : ""}">${esc(x.category)}</span>` },
     { h: "Exp. funding $", f: (x) => num(x.expected_funding), num: true }, { h: "Costs $", f: (x) => num(x.total_cost), num: true },
-    { h: "Net $", f: (x) => num(x.net_expected), num: true, cls: (x) => sgn(x.net_expected) }, { h: "Break-even settl.", f: (x) => (isFinite(x.break_even_settlements) ? x.break_even_settlements : "∞"), num: true },
+    { h: "Net $", f: (x) => num(x.net_expected), num: true, cls: (x) => sgn(x.net_expected) }, { h: "Break-even settl.", f: (x) => (x.break_even_settlements != null && isFinite(x.break_even_settlements) ? x.break_even_settlements : "∞"), num: true },
     { h: "Net APR on capital", f: (x) => pct(x.net_apr_on_capital, 1), num: true }, { h: "Basis bps", f: (x) => num(x.basis_bps, 1), num: true },
     { h: "Score", f: (x) => num(x.score, 3), num: true }, { h: "Tags", f: (x) => esc((x.tags || []).join(", ")) }]);
 }

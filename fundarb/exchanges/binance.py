@@ -83,9 +83,22 @@ class Binance(Exchange):
         return hourly_bars(rows, 0, 1, 2, 3, 4, 7)
 
     # ---- fetchers -----------------------------------------------------------------------------------------
+    # shortcut: when fapi is geo-blocked, history still comes from data.binance.vision, but the contract
+    # list cannot; fall back to these USDT perps with default specs (interval is re-inferred from events).
+    FALLBACK_ASSETS = ("BTC", "ETH", "SOL", "XRP", "DOGE")
+    spec_source = "exchange_api"
+
     def contracts(self):
         if self._info is None:
-            ex = self.http.get("/fapi/v1/exchangeInfo")
+            try:
+                ex = self.http.get("/fapi/v1/exchangeInfo")
+            except ExchangeError as e:
+                if e.category != "geo_blocked":
+                    raise
+                self.spec_source = "reconstructed_static"
+                self._info = [ContractSpec("binance", f"{a}USDT", a, "USDT", "USDT", "linear", 1.0, 8.0, None, None, "mark",
+                                           None, None, None, None, True, f"{a}USDT") for a in self.FALLBACK_ASSETS]
+                return self._info
             try:
                 fi = self.http.get("/fapi/v1/fundingInfo")
             except ExchangeError:

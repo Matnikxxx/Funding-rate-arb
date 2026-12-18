@@ -91,7 +91,7 @@ def test_hyperliquid_hourly_oracle_based():
 
 
 def test_gate_bitget_kucoin_kraken_parsers():
-    g = Gate.parse_contracts([{"name": "BTC_USDT", "quanto_multiplier": "0.0001", "funding_interval": 28800, "funding_cap_ratio": "0.003",
+    g = Gate.parse_contracts([{"name": "BTC_USDT", "quanto_multiplier": "0.0001", "funding_interval": 28800, "funding_cap_ratio": "0.75", "funding_rate_limit": "0.003",
                                "order_price_round": "0.1", "leverage_max": "100", "maintenance_rate": "0.004"}], {"BTC_USDT"})[0]
     assert g.contract_size == 0.0001 and g.funding_interval_h == 8 and g.funding_floor == -0.003
     gs = Gate.parse_snapshots([{"name": "BTC_USDT", "funding_rate": "0.0001", "funding_next_apply": 1700000000, "mark_price": "60000", "index_price": "60001"}],

@@ -1,0 +1,2641 @@
+{
+ "failures": [
+  {
+   "id": "F-0001",
+   "date": "2026-12-18T17:52:51Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "BT:20261218T175251Z-spot_perp",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0002"
+  },
+  {
+   "id": "F-0002",
+   "date": "2026-12-18T17:53:12Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "BT:20261218T175312Z-perp_perp",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0005"
+  },
+  {
+   "id": "F-0003",
+   "date": "2026-12-18T17:53:38Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "BT:20261218T175338Z-mean_reversion",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0008"
+  },
+  {
+   "id": "F-0004",
+   "date": "2026-12-18T17:54:06Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "BT:20261218T175406Z-momentum",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0011"
+  },
+  {
+   "id": "F-0005",
+   "date": "2026-12-18T17:54:33Z",
+   "strategy_version": "portfolio-v1.0-baseline",
+   "experiment_id": "BT:20261218T175433Z-portfolio",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0025"
+  },
+  {
+   "id": "F-0006",
+   "date": "2026-12-18T17:55:10Z",
+   "strategy_version": "adaptive-v1.0-baseline",
+   "experiment_id": "BT:20261218T175510Z-adaptive",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0028"
+  },
+  {
+   "id": "F-0007",
+   "date": "2026-12-18T17:56:26Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "BT:20261218T175626Z-spot_perp",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0002"
+  },
+  {
+   "id": "F-0008",
+   "date": "2026-12-18T17:56:49Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "BT:20261218T175649Z-perp_perp",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0005"
+  },
+  {
+   "id": "F-0009",
+   "date": "2026-12-18T17:57:16Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "BT:20261218T175716Z-mean_reversion",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0008"
+  },
+  {
+   "id": "F-0010",
+   "date": "2026-12-18T17:57:41Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "BT:20261218T175741Z-momentum",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0011"
+  },
+  {
+   "id": "F-0011",
+   "date": "2026-12-18T17:58:06Z",
+   "strategy_version": "portfolio-v1.0-baseline",
+   "experiment_id": "BT:20261218T175806Z-portfolio",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0025"
+  },
+  {
+   "id": "F-0012",
+   "date": "2026-12-18T17:58:45Z",
+   "strategy_version": "adaptive-v1.0-baseline",
+   "experiment_id": "BT:20261218T175845Z-adaptive",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0028"
+  },
+  {
+   "id": "F-0013",
+   "date": "2026-12-18T17:58:50Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "EXP-0001",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0002"
+  },
+  {
+   "id": "F-0014",
+   "date": "2026-12-18T17:58:53Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "EXP-0001",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0002"
+  },
+  {
+   "id": "F-0015",
+   "date": "2026-12-18T17:59:08Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "EXP-0004",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0005"
+  },
+  {
+   "id": "F-0016",
+   "date": "2026-12-18T17:59:14Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "EXP-0004",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0005"
+  },
+  {
+   "id": "F-0017",
+   "date": "2026-12-18T18:02:53Z",
+   "strategy_version": "perp_perp-v1.2",
+   "experiment_id": "EXP-0006",
+   "window": "test",
+   "category": "forecast_error",
+   "description": "Realised funding far from the entry forecast.",
+   "root_cause": "Trailing-mean forecast did not anticipate the move in funding during the holding period.",
+   "evidence": {
+    "trades": [
+     "P0"
+    ],
+    "n_trades": 1,
+    "loss_usd": 8.9273,
+    "notes": [
+     "P0 expected 13.22 realised 4.30"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FC-1",
+    "H-REV-2",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0018",
+   "date": "2026-12-18T18:02:53Z",
+   "strategy_version": "perp_perp-v1.2",
+   "experiment_id": "EXP-0006",
+   "window": "test",
+   "category": "excessive_fees",
+   "description": "Round-trip costs exceeded the funding earned.",
+   "root_cause": "Fees+slippage 7.32 vs net funding 4.30: positions closed before funding recovered round-trip costs.",
+   "evidence": {
+    "trades": [
+     "P0"
+    ],
+    "n_trades": 1,
+    "loss_usd": 3.0212,
+    "notes": [
+     "P0 costs 7.32 vs funding 4.30"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0019",
+   "date": "2026-12-18T18:02:53Z",
+   "strategy_version": "perp_perp-v1.2",
+   "experiment_id": "EXP-0006",
+   "window": "test",
+   "category": "settlement_assumption",
+   "description": "A settlement was not credited because the position did not qualify.",
+   "root_cause": "A settlement was not credited because the position did not qualify.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "1 settlements not credited (boundary rule)"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0020",
+   "date": "2026-12-18T18:02:53Z",
+   "strategy_version": "perp_perp-v1.2",
+   "experiment_id": "EXP-0006",
+   "window": "test",
+   "category": "exchange_failure",
+   "description": "A leg failed to fill or close because the venue/data was unavailable.",
+   "root_cause": "A leg failed to fill or close because the venue/data was unavailable.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "leg failures 0, deferred closes 30"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0021",
+   "date": "2026-12-18T18:02:53Z",
+   "strategy_version": "perp_perp-v1.2",
+   "experiment_id": "EXP-0006",
+   "window": "test",
+   "category": "negative_net",
+   "description": "Strategy lost money overall after costs.",
+   "root_cause": "Aggregate of the trade-level failures above.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 3.053,
+    "notes": [
+     "net -3.05"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-REV-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0022",
+   "date": "2026-12-18T18:02:59Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "EXP-0007",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0008"
+  },
+  {
+   "id": "F-0023",
+   "date": "2026-12-18T18:03:07Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "EXP-0007",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0008"
+  },
+  {
+   "id": "F-0024",
+   "date": "2026-12-18T18:03:46Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "EXP-0010",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0011"
+  },
+  {
+   "id": "F-0025",
+   "date": "2026-12-18T18:03:54Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "EXP-0010",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0011"
+  },
+  {
+   "id": "F-0026",
+   "date": "2026-12-18T18:07:35Z",
+   "strategy_version": "platform",
+   "experiment_id": "ENG-2026-12-18",
+   "window": "n/a",
+   "category": "backtest_bug",
+   "description": "Break-even limit compared raw settlement counts, so 1h-interval venues (Hyperliquid, Kraken) needed 8x more edge than 8h venues.",
+   "root_cause": "FundingStrategy._cand used be <= max_breakeven_settlements with be counted in the receiving leg's own settlements.",
+   "evidence": {
+    "file": "fundarb/strategies.py::_cand",
+    "found_by": "real-data candidate funnel diagnosis"
+   },
+   "severity": "high",
+   "corrective_action": [
+    "Compare be * interval / 8 (8h-equivalent settlements); FR-EN-03 text updated."
+   ],
+   "validation_status": "fixed_and_verified:tests 79 passed"
+  },
+  {
+   "id": "F-0027",
+   "date": "2026-12-18T18:07:35Z",
+   "strategy_version": "platform",
+   "experiment_id": "ENG-2026-12-18",
+   "window": "n/a",
+   "category": "data_quality",
+   "description": "KuCoin futures klines were collected with 480h pages, but the endpoint returns at most 200 candles: 280h missing in every 480h (5040 of 8759 hours).",
+   "root_cause": "Undocumented page limit; incremental collection never backfilled the holes; stale KuCoin prices produced a fake 271 USD residual exposure in EXP-0006.",
+   "evidence": {
+    "coverage_before": "perp/kucoin/* rows 3719, missing 5040",
+    "coverage_after": "rows 8759, gaps 0",
+    "tainted_experiments": [
+     "EXP-0001",
+     "EXP-0002",
+     "EXP-0003",
+     "EXP-0004",
+     "EXP-0005",
+     "EXP-0006",
+     "EXP-0007",
+     "EXP-0008",
+     "EXP-0009",
+     "EXP-0010",
+     "EXP-0011"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "Page size 199h; series re-collected from scratch; experiments listed in evidence were run on the gapped data and are superseded by later runs (different data fingerprint)."
+   ],
+   "validation_status": "fixed_and_verified:coverage gaps 0"
+  },
+  {
+   "id": "F-0028",
+   "date": "2026-12-18T18:07:35Z",
+   "strategy_version": "platform",
+   "experiment_id": "ENG-2026-12-18",
+   "window": "n/a",
+   "category": "data_quality",
+   "description": "Gate contract cap parsed from funding_cap_ratio (0.75) instead of funding_rate_limit (0.003).",
+   "root_cause": "Field name confusion; the offline fixture used the wrong field too.",
+   "evidence": {
+    "live_value": {
+     "funding_cap_ratio": "0.75",
+     "funding_rate_limit": "0.003"
+    }
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "Parse funding_rate_limit; fixture now carries both fields."
+   ],
+   "validation_status": "fixed_and_verified:tests"
+  },
+  {
+   "id": "F-0029",
+   "date": "2026-12-18T18:07:35Z",
+   "strategy_version": "platform",
+   "experiment_id": "ENG-2026-12-18",
+   "window": "n/a",
+   "category": "exchange_failure",
+   "description": "Venue history limits broke collection: Gate funding rejects from > 180 days, Hyperliquid candles only last 5000 and return HTTP 500 for an empty window, Binance fapi geo-blocked (451), Bybit geo-blocked (403).",
+   "root_cause": "Undocumented / regional API limits.",
+   "evidence": {
+    "collect_report": "results/collect_report.json"
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "Clamp Gate and Hyperliquid windows; stop pagination before empty windows; Binance history from data.binance.vision with static specs; Bybit documented as unavailable."
+   ],
+   "validation_status": "fixed_and_verified:re-collection"
+  },
+  {
+   "id": "F-0030",
+   "date": "2026-12-18T18:07:56Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "BT:20261218T180756Z-spot_perp",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0013"
+  },
+  {
+   "id": "F-0031",
+   "date": "2026-12-18T18:08:25Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "BT:20261218T180825Z-perp_perp",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0016"
+  },
+  {
+   "id": "F-0032",
+   "date": "2026-12-18T18:08:59Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "BT:20261218T180859Z-mean_reversion",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0019"
+  },
+  {
+   "id": "F-0033",
+   "date": "2026-12-18T18:09:34Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "BT:20261218T180934Z-momentum",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0022"
+  },
+  {
+   "id": "F-0034",
+   "date": "2026-12-18T18:10:09Z",
+   "strategy_version": "portfolio-v1.0-baseline",
+   "experiment_id": "BT:20261218T181009Z-portfolio",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0025"
+  },
+  {
+   "id": "F-0035",
+   "date": "2026-12-18T18:10:55Z",
+   "strategy_version": "adaptive-v1.0-baseline",
+   "experiment_id": "BT:20261218T181055Z-adaptive",
+   "window": "full",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0028"
+  },
+  {
+   "id": "F-0036",
+   "date": "2026-12-18T18:11:01Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "EXP-0012",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0013"
+  },
+  {
+   "id": "F-0037",
+   "date": "2026-12-18T18:11:04Z",
+   "strategy_version": "spot_perp-v1.0-baseline",
+   "experiment_id": "EXP-0012",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0013"
+  },
+  {
+   "id": "F-0038",
+   "date": "2026-12-18T18:11:26Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "EXP-0015",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0016"
+  },
+  {
+   "id": "F-0039",
+   "date": "2026-12-18T18:11:34Z",
+   "strategy_version": "perp_perp-v1.0-baseline",
+   "experiment_id": "EXP-0015",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0016"
+  },
+  {
+   "id": "F-0040",
+   "date": "2026-12-18T18:12:13Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "EXP-0018",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0019"
+  },
+  {
+   "id": "F-0041",
+   "date": "2026-12-18T18:12:24Z",
+   "strategy_version": "mean_reversion-v1.0-baseline",
+   "experiment_id": "EXP-0018",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0019"
+  },
+  {
+   "id": "F-0042",
+   "date": "2026-12-18T18:13:12Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "EXP-0021",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0022"
+  },
+  {
+   "id": "F-0043",
+   "date": "2026-12-18T18:13:21Z",
+   "strategy_version": "momentum-v1.0-baseline",
+   "experiment_id": "EXP-0021",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0022"
+  },
+  {
+   "id": "F-0044",
+   "date": "2026-12-18T18:14:05Z",
+   "strategy_version": "portfolio-v1.0-baseline",
+   "experiment_id": "EXP-0024",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0025"
+  },
+  {
+   "id": "F-0045",
+   "date": "2026-12-18T18:14:14Z",
+   "strategy_version": "portfolio-v1.0-baseline",
+   "experiment_id": "EXP-0024",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0025"
+  },
+  {
+   "id": "F-0046",
+   "date": "2026-12-18T18:15:02Z",
+   "strategy_version": "adaptive-v1.0-baseline",
+   "experiment_id": "EXP-0027",
+   "window": "train",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0028"
+  },
+  {
+   "id": "F-0047",
+   "date": "2026-12-18T18:15:15Z",
+   "strategy_version": "adaptive-v1.0-baseline",
+   "experiment_id": "EXP-0027",
+   "window": "validation",
+   "category": "no_trades",
+   "description": "The strategy never found an entry meeting its rules.",
+   "root_cause": "Entry hurdle (net APR after costs, break-even, persistence) not met by any candidate in this window.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "zero trades in window"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-NOTRADE-1",
+    "H-NOTRADE-2",
+    "H-FEE-2"
+   ],
+   "validation_status": "tested_not_fixed:EXP-0028"
+  },
+  {
+   "id": "F-0048",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "excessive_fees",
+   "description": "Round-trip costs exceeded the funding earned.",
+   "root_cause": "Fees+slippage 345.77 vs net funding 198.80: positions closed before funding recovered round-trip costs.",
+   "evidence": {
+    "trades": [
+     "P0",
+     "P2",
+     "P4",
+     "P5",
+     "P6",
+     "P3",
+     "P7",
+     "P9",
+     "P8",
+     "P12",
+     "P11",
+     "P13",
+     "P14",
+     "P17",
+     "P16",
+     "P18",
+     "P20",
+     "P21",
+     "P22",
+     "P24"
+    ],
+    "n_trades": 30,
+    "loss_usd": 187.0253,
+    "notes": [
+     "P0 costs 13.69 vs funding 5.29",
+     "P2 costs 4.35 vs funding 2.68",
+     "P4 costs 9.78 vs funding -2.62",
+     "P5 costs 0.14 vs funding -0.00",
+     "P6 costs 6.60 vs funding 0.70",
+     "P3 costs 6.25 vs funding 3.53",
+     "P7 costs 6.91 vs funding 0.41",
+     "P9 costs 15.93 vs funding 0.64",
+     "P8 costs 15.10 vs funding 5.81",
+     "P12 costs 9.04 vs funding 1.19"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0049",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "funding_reversal",
+   "description": "Funding turned against the position after entry.",
+   "root_cause": "Entry forecast assumed persistence; funding sign/size changed while the position was open.",
+   "evidence": {
+    "trades": [
+     "P4",
+     "P5",
+     "P20",
+     "P30",
+     "P40"
+    ],
+    "n_trades": 5,
+    "loss_usd": 3.2124,
+    "notes": [
+     "P4 net funding -2.62",
+     "P5 net funding -0.00",
+     "P20 net funding -0.00",
+     "P30 net funding -0.00",
+     "P40 net funding -0.58"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-REV-1",
+    "H-EXIT-1",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0050",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "forecast_error",
+   "description": "Realised funding far from the entry forecast.",
+   "root_cause": "Trailing-mean forecast did not anticipate the move in funding during the holding period.",
+   "evidence": {
+    "trades": [
+     "P4",
+     "P5",
+     "P6",
+     "P3",
+     "P7",
+     "P9",
+     "P8",
+     "P12",
+     "P13",
+     "P14",
+     "P20",
+     "P21",
+     "P22",
+     "P30",
+     "P28",
+     "P32",
+     "P33",
+     "P31",
+     "P37",
+     "P40"
+    ],
+    "n_trades": 23,
+    "loss_usd": 117.4547,
+    "notes": [
+     "P4 expected 2.74 realised -2.62",
+     "P5 expected 0.04 realised -0.00",
+     "P6 expected 6.02 realised 0.70",
+     "P3 expected 15.49 realised 3.53",
+     "P7 expected 2.21 realised 0.41",
+     "P9 expected 6.68 realised 0.64",
+     "P8 expected 15.35 realised 5.81",
+     "P12 expected 3.34 realised 1.19",
+     "P13 expected 3.42 realised 0.13",
+     "P14 expected 1.31 realised 0.06"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FC-1",
+    "H-REV-2",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0051",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "basis_divergence",
+   "description": "Price/basis P&L between legs offset the funding.",
+   "root_cause": "The two legs' prices did not move together (perp premium/discount changed).",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P7",
+     "P9",
+     "P14",
+     "P23",
+     "P32",
+     "P40",
+     "P38",
+     "P41"
+    ],
+    "n_trades": 9,
+    "loss_usd": 167.1655,
+    "notes": [
+     "P1 basis -48.59 exit leg_liquidated",
+     "P7 basis -33.05 exit leg_liquidated",
+     "P9 basis -2.05 exit carry_below_exit",
+     "P14 basis -0.46 exit carry_below_exit",
+     "P23 basis -0.53 exit leg_liquidated",
+     "P32 basis -6.70 exit carry_below_exit",
+     "P40 basis -0.83 exit carry_below_exit",
+     "P38 basis -64.08 exit end_of_test",
+     "P41 basis -10.86 exit end_of_test"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-BAS-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0052",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "liquidation",
+   "description": "A leg was liquidated (margin ran out on one venue).",
+   "root_cause": "Leverage left too little margin for an intra-bar move on a single venue; the hedge on the other venue did not help.",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P7",
+     "P23",
+     "P26",
+     "P27"
+    ],
+    "n_trades": 5,
+    "loss_usd": 32.3134,
+    "notes": [
+     "P1 liquidated legs 1 loss 8.70",
+     "P7 liquidated legs 1 loss 5.13",
+     "P23 liquidated legs 1 loss 0.38",
+     "P26 liquidated legs 1 loss 13.61",
+     "P27 liquidated legs 1 loss 4.49"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-LIQ-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0053",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "poor_sizing",
+   "description": "Orders hit the liquidity cap or were too small to place.",
+   "root_cause": "Orders hit the liquidity cap or were too small to place.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "liquidity-capped entries 22, skipped 2309"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0054",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "settlement_assumption",
+   "description": "A settlement was not credited because the position did not qualify.",
+   "root_cause": "A settlement was not credited because the position did not qualify.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "8 settlements not credited (boundary rule)"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0055",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "exchange_failure",
+   "description": "A leg failed to fill or close because the venue/data was unavailable.",
+   "root_cause": "A leg failed to fill or close because the venue/data was unavailable.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "leg failures 2, deferred closes 0"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0056",
+   "date": "2026-12-18T18:26:30Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182630Z-perp_perp",
+   "window": "full",
+   "category": "negative_net",
+   "description": "Strategy lost money overall after costs.",
+   "root_cause": "Aggregate of the trade-level failures above.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 301.8599,
+    "notes": [
+     "net -301.86"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-REV-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0057",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "excessive_fees",
+   "description": "Round-trip costs exceeded the funding earned.",
+   "root_cause": "Fees+slippage 345.77 vs net funding 198.80: positions closed before funding recovered round-trip costs.",
+   "evidence": {
+    "trades": [
+     "P0",
+     "P2",
+     "P4",
+     "P5",
+     "P6",
+     "P3",
+     "P7",
+     "P9",
+     "P8",
+     "P12",
+     "P11",
+     "P13",
+     "P14",
+     "P17",
+     "P16",
+     "P18",
+     "P20",
+     "P21",
+     "P22",
+     "P24"
+    ],
+    "n_trades": 30,
+    "loss_usd": 187.0253,
+    "notes": [
+     "P0 costs 13.69 vs funding 5.29",
+     "P2 costs 4.35 vs funding 2.68",
+     "P4 costs 9.78 vs funding -2.62",
+     "P5 costs 0.14 vs funding -0.00",
+     "P6 costs 6.60 vs funding 0.70",
+     "P3 costs 6.25 vs funding 3.53",
+     "P7 costs 6.91 vs funding 0.41",
+     "P9 costs 15.93 vs funding 0.64",
+     "P8 costs 15.10 vs funding 5.81",
+     "P12 costs 9.04 vs funding 1.19"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0058",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "funding_reversal",
+   "description": "Funding turned against the position after entry.",
+   "root_cause": "Entry forecast assumed persistence; funding sign/size changed while the position was open.",
+   "evidence": {
+    "trades": [
+     "P4",
+     "P5",
+     "P20",
+     "P30",
+     "P40"
+    ],
+    "n_trades": 5,
+    "loss_usd": 3.2124,
+    "notes": [
+     "P4 net funding -2.62",
+     "P5 net funding -0.00",
+     "P20 net funding -0.00",
+     "P30 net funding -0.00",
+     "P40 net funding -0.58"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-REV-1",
+    "H-EXIT-1",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0059",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "forecast_error",
+   "description": "Realised funding far from the entry forecast.",
+   "root_cause": "Trailing-mean forecast did not anticipate the move in funding during the holding period.",
+   "evidence": {
+    "trades": [
+     "P4",
+     "P5",
+     "P6",
+     "P3",
+     "P7",
+     "P9",
+     "P8",
+     "P12",
+     "P13",
+     "P14",
+     "P20",
+     "P21",
+     "P22",
+     "P30",
+     "P28",
+     "P32",
+     "P33",
+     "P31",
+     "P37",
+     "P40"
+    ],
+    "n_trades": 23,
+    "loss_usd": 117.4547,
+    "notes": [
+     "P4 expected 2.74 realised -2.62",
+     "P5 expected 0.04 realised -0.00",
+     "P6 expected 6.02 realised 0.70",
+     "P3 expected 15.49 realised 3.53",
+     "P7 expected 2.21 realised 0.41",
+     "P9 expected 6.68 realised 0.64",
+     "P8 expected 15.35 realised 5.81",
+     "P12 expected 3.34 realised 1.19",
+     "P13 expected 3.42 realised 0.13",
+     "P14 expected 1.31 realised 0.06"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FC-1",
+    "H-REV-2",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0060",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "basis_divergence",
+   "description": "Price/basis P&L between legs offset the funding.",
+   "root_cause": "The two legs' prices did not move together (perp premium/discount changed).",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P7",
+     "P9",
+     "P14",
+     "P23",
+     "P32",
+     "P40",
+     "P38",
+     "P41"
+    ],
+    "n_trades": 9,
+    "loss_usd": 167.1655,
+    "notes": [
+     "P1 basis -48.59 exit leg_liquidated",
+     "P7 basis -33.05 exit leg_liquidated",
+     "P9 basis -2.05 exit carry_below_exit",
+     "P14 basis -0.46 exit carry_below_exit",
+     "P23 basis -0.53 exit leg_liquidated",
+     "P32 basis -6.70 exit carry_below_exit",
+     "P40 basis -0.83 exit carry_below_exit",
+     "P38 basis -64.08 exit end_of_test",
+     "P41 basis -10.86 exit end_of_test"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-BAS-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0061",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "liquidation",
+   "description": "A leg was liquidated (margin ran out on one venue).",
+   "root_cause": "Leverage left too little margin for an intra-bar move on a single venue; the hedge on the other venue did not help.",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P7",
+     "P23",
+     "P26",
+     "P27"
+    ],
+    "n_trades": 5,
+    "loss_usd": 32.3134,
+    "notes": [
+     "P1 liquidated legs 1 loss 8.70",
+     "P7 liquidated legs 1 loss 5.13",
+     "P23 liquidated legs 1 loss 0.38",
+     "P26 liquidated legs 1 loss 13.61",
+     "P27 liquidated legs 1 loss 4.49"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-LIQ-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0062",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "poor_sizing",
+   "description": "Orders hit the liquidity cap or were too small to place.",
+   "root_cause": "Orders hit the liquidity cap or were too small to place.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "liquidity-capped entries 22, skipped 2309"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0063",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "settlement_assumption",
+   "description": "A settlement was not credited because the position did not qualify.",
+   "root_cause": "A settlement was not credited because the position did not qualify.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "8 settlements not credited (boundary rule)"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0064",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "exchange_failure",
+   "description": "A leg failed to fill or close because the venue/data was unavailable.",
+   "root_cause": "A leg failed to fill or close because the venue/data was unavailable.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "leg failures 2, deferred closes 0"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0065",
+   "date": "2026-12-18T18:27:05Z",
+   "strategy_version": "custom",
+   "experiment_id": "BT:20261218T182705Z-spot_perp",
+   "window": "full",
+   "category": "negative_net",
+   "description": "Strategy lost money overall after costs.",
+   "root_cause": "Aggregate of the trade-level failures above.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 301.8599,
+    "notes": [
+     "net -301.86"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-REV-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0066",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "excessive_fees",
+   "description": "Round-trip costs exceeded the funding earned.",
+   "root_cause": "Fees+slippage 343.34 vs net funding 201.42: positions closed before funding recovered round-trip costs.",
+   "evidence": {
+    "trades": [
+     "P0",
+     "P3",
+     "P4",
+     "P6",
+     "P5",
+     "P8",
+     "P9",
+     "P10",
+     "P12",
+     "P11",
+     "P13",
+     "P14",
+     "P17",
+     "P18",
+     "P19",
+     "P20",
+     "P22",
+     "P23",
+     "P28",
+     "P27"
+    ],
+    "n_trades": 29,
+    "loss_usd": 173.3833,
+    "notes": [
+     "P0 costs 17.07 vs funding 6.17",
+     "P3 costs 12.17 vs funding 6.87",
+     "P4 costs 0.04 vs funding 0.00",
+     "P6 costs 15.93 vs funding 0.64",
+     "P5 costs 15.19 vs funding 5.84",
+     "P8 costs 0.55 vs funding 0.42",
+     "P9 costs 13.77 vs funding 4.50",
+     "P10 costs 14.86 vs funding -0.72",
+     "P12 costs 6.13 vs funding 5.99",
+     "P11 costs 13.80 vs funding 10.34"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0067",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "forecast_error",
+   "description": "Realised funding far from the entry forecast.",
+   "root_cause": "Trailing-mean forecast did not anticipate the move in funding during the holding period.",
+   "evidence": {
+    "trades": [
+     "P3",
+     "P4",
+     "P6",
+     "P5",
+     "P9",
+     "P10",
+     "P17",
+     "P18",
+     "P19",
+     "P23",
+     "P24",
+     "P28",
+     "P27",
+     "P26",
+     "P32",
+     "P35",
+     "P30",
+     "P33",
+     "P37",
+     "P34"
+    ],
+    "n_trades": 21,
+    "loss_usd": 134.573,
+    "notes": [
+     "P3 expected 30.13 realised 6.87",
+     "P4 expected 0.02 realised 0.00",
+     "P6 expected 6.68 realised 0.64",
+     "P5 expected 15.45 realised 5.84",
+     "P9 expected 14.31 realised 4.50",
+     "P10 expected 3.85 realised -0.72",
+     "P17 expected 0.37 realised -0.10",
+     "P18 expected 4.44 realised -3.61",
+     "P19 expected 7.15 realised 0.38",
+     "P23 expected 0.62 realised 0.23"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FC-1",
+    "H-REV-2",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0068",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "liquidation",
+   "description": "A leg was liquidated (margin ran out on one venue).",
+   "root_cause": "Leverage left too little margin for an intra-bar move on a single venue; the hedge on the other venue did not help.",
+   "evidence": {
+    "trades": [
+     "P2",
+     "P4",
+     "P1",
+     "P25",
+     "P24",
+     "P36"
+    ],
+    "n_trades": 6,
+    "loss_usd": 32.2194,
+    "notes": [
+     "P2 liquidated legs 1 loss 1.38",
+     "P4 liquidated legs 1 loss 0.03",
+     "P1 liquidated legs 1 loss 8.70",
+     "P25 liquidated legs 1 loss 0.07",
+     "P24 liquidated legs 1 loss 19.66",
+     "P36 liquidated legs 1 loss 2.37"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-LIQ-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0069",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "basis_divergence",
+   "description": "Price/basis P&L between legs offset the funding.",
+   "root_cause": "The two legs' prices did not move together (perp premium/discount changed).",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P6",
+     "P35",
+     "P36",
+     "P37",
+     "P38",
+     "P40",
+     "P41"
+    ],
+    "n_trades": 8,
+    "loss_usd": 174.3195,
+    "notes": [
+     "P1 basis -48.59 exit leg_liquidated",
+     "P6 basis -2.05 exit carry_below_exit",
+     "P35 basis -0.46 exit carry_below_exit",
+     "P36 basis -4.70 exit leg_liquidated",
+     "P37 basis -1.05 exit carry_below_exit",
+     "P38 basis -21.40 exit end_of_test",
+     "P40 basis -73.16 exit end_of_test",
+     "P41 basis -22.92 exit end_of_test"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-BAS-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0070",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "funding_reversal",
+   "description": "Funding turned against the position after entry.",
+   "root_cause": "Entry forecast assumed persistence; funding sign/size changed while the position was open.",
+   "evidence": {
+    "trades": [
+     "P10",
+     "P17",
+     "P18",
+     "P28",
+     "P32"
+    ],
+    "n_trades": 5,
+    "loss_usd": 10.8861,
+    "notes": [
+     "P10 net funding -0.72",
+     "P17 net funding -0.10",
+     "P18 net funding -3.61",
+     "P28 net funding -3.38",
+     "P32 net funding -3.07"
+    ]
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "H-REV-1",
+    "H-EXIT-1",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0071",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "poor_sizing",
+   "description": "Orders hit the liquidity cap or were too small to place.",
+   "root_cause": "Orders hit the liquidity cap or were too small to place.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "liquidity-capped entries 17, skipped 2631"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0072",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "settlement_assumption",
+   "description": "A settlement was not credited because the position did not qualify.",
+   "root_cause": "A settlement was not credited because the position did not qualify.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "19 settlements not credited (boundary rule)"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0073",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "exchange_failure",
+   "description": "A leg failed to fill or close because the venue/data was unavailable.",
+   "root_cause": "A leg failed to fill or close because the venue/data was unavailable.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "leg failures 2, deferred closes 0"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0074",
+   "date": "2026-12-18T18:27:46Z",
+   "strategy_version": "perp_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182746Z-perp_perp",
+   "window": "full",
+   "category": "negative_net",
+   "description": "Strategy lost money overall after costs.",
+   "root_cause": "Aggregate of the trade-level failures above.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 261.2974,
+    "notes": [
+     "net -261.30"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-REV-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0075",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "excessive_fees",
+   "description": "Round-trip costs exceeded the funding earned.",
+   "root_cause": "Fees+slippage 152.85 vs net funding 140.79: positions closed before funding recovered round-trip costs.",
+   "evidence": {
+    "trades": [
+     "P0",
+     "P1",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "P7",
+     "P8",
+     "P11",
+     "P17"
+    ],
+    "n_trades": 10,
+    "loss_usd": 78.0367,
+    "notes": [
+     "P0 costs 13.41 vs funding 8.21",
+     "P1 costs 11.05 vs funding -0.13",
+     "P2 costs 11.78 vs funding 1.38",
+     "P3 costs 0.76 vs funding 0.08",
+     "P4 costs 12.03 vs funding 1.56",
+     "P5 costs 12.78 vs funding 1.67",
+     "P7 costs 12.91 vs funding 0.19",
+     "P8 costs 0.96 vs funding 0.26",
+     "P11 costs 11.77 vs funding 1.11",
+     "P17 costs 7.65 vs funding 2.61"
+    ]
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0076",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "funding_reversal",
+   "description": "Funding turned against the position after entry.",
+   "root_cause": "Entry forecast assumed persistence; funding sign/size changed while the position was open.",
+   "evidence": {
+    "trades": [
+     "P1"
+    ],
+    "n_trades": 1,
+    "loss_usd": 0.1252,
+    "notes": [
+     "P1 net funding -0.13"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-REV-1",
+    "H-EXIT-1",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0077",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "forecast_error",
+   "description": "Realised funding far from the entry forecast.",
+   "root_cause": "Trailing-mean forecast did not anticipate the move in funding during the holding period.",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "P7",
+     "P15",
+     "P16",
+     "P17"
+    ],
+    "n_trades": 9,
+    "loss_usd": 43.6333,
+    "notes": [
+     "P1 expected 2.72 realised -0.13",
+     "P2 expected 10.26 realised 1.38",
+     "P3 expected 0.40 realised 0.08",
+     "P4 expected 9.36 realised 1.56",
+     "P5 expected 4.72 realised 1.67",
+     "P7 expected 4.61 realised 0.19",
+     "P15 expected 0.14 realised 0.06",
+     "P16 expected 23.59 realised 10.82",
+     "P17 expected 6.09 realised 2.61"
+    ]
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "H-FC-1",
+    "H-REV-2",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0078",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "basis_divergence",
+   "description": "Price/basis P&L between legs offset the funding.",
+   "root_cause": "The two legs' prices did not move together (perp premium/discount changed).",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P9",
+     "P10"
+    ],
+    "n_trades": 3,
+    "loss_usd": 50.5559,
+    "notes": [
+     "P1 basis -0.46 exit carry_below_exit",
+     "P9 basis -50.04 exit leg_liquidated",
+     "P10 basis -0.05 exit leg_liquidated"
+    ]
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "H-BAS-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0079",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "liquidation",
+   "description": "A leg was liquidated (margin ran out on one venue).",
+   "root_cause": "Leverage left too little margin for an intra-bar move on a single venue; the hedge on the other venue did not help.",
+   "evidence": {
+    "trades": [
+     "P9",
+     "P11",
+     "P10"
+    ],
+    "n_trades": 3,
+    "loss_usd": 35.0531,
+    "notes": [
+     "P9 liquidated legs 1 loss 15.94",
+     "P11 liquidated legs 1 loss 19.06",
+     "P10 liquidated legs 1 loss 0.06"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-LIQ-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0080",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "poor_sizing",
+   "description": "Orders hit the liquidity cap or were too small to place.",
+   "root_cause": "Orders hit the liquidity cap or were too small to place.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "liquidity-capped entries 10, skipped 2004"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0081",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "exchange_failure",
+   "description": "A leg failed to fill or close because the venue/data was unavailable.",
+   "root_cause": "A leg failed to fill or close because the venue/data was unavailable.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "leg failures 1, deferred closes 0"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0082",
+   "date": "2026-12-18T18:27:58Z",
+   "strategy_version": "spot_perp-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182758Z-spot_perp",
+   "window": "full",
+   "category": "negative_net",
+   "description": "Strategy lost money overall after costs.",
+   "root_cause": "Aggregate of the trade-level failures above.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 71.9452,
+    "notes": [
+     "net -71.95"
+    ]
+   },
+   "severity": "medium",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-REV-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0083",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "excessive_fees",
+   "description": "Round-trip costs exceeded the funding earned.",
+   "root_cause": "Fees+slippage 345.77 vs net funding 198.80: positions closed before funding recovered round-trip costs.",
+   "evidence": {
+    "trades": [
+     "P0",
+     "P2",
+     "P4",
+     "P5",
+     "P6",
+     "P3",
+     "P7",
+     "P9",
+     "P8",
+     "P12",
+     "P11",
+     "P13",
+     "P14",
+     "P17",
+     "P16",
+     "P18",
+     "P20",
+     "P21",
+     "P22",
+     "P24"
+    ],
+    "n_trades": 30,
+    "loss_usd": 187.0253,
+    "notes": [
+     "P0 costs 13.69 vs funding 5.29",
+     "P2 costs 4.35 vs funding 2.68",
+     "P4 costs 9.78 vs funding -2.62",
+     "P5 costs 0.14 vs funding -0.00",
+     "P6 costs 6.60 vs funding 0.70",
+     "P3 costs 6.25 vs funding 3.53",
+     "P7 costs 6.91 vs funding 0.41",
+     "P9 costs 15.93 vs funding 0.64",
+     "P8 costs 15.10 vs funding 5.81",
+     "P12 costs 9.04 vs funding 1.19"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0084",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "funding_reversal",
+   "description": "Funding turned against the position after entry.",
+   "root_cause": "Entry forecast assumed persistence; funding sign/size changed while the position was open.",
+   "evidence": {
+    "trades": [
+     "P4",
+     "P5",
+     "P20",
+     "P30",
+     "P40"
+    ],
+    "n_trades": 5,
+    "loss_usd": 3.2124,
+    "notes": [
+     "P4 net funding -2.62",
+     "P5 net funding -0.00",
+     "P20 net funding -0.00",
+     "P30 net funding -0.00",
+     "P40 net funding -0.58"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-REV-1",
+    "H-EXIT-1",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0085",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "forecast_error",
+   "description": "Realised funding far from the entry forecast.",
+   "root_cause": "Trailing-mean forecast did not anticipate the move in funding during the holding period.",
+   "evidence": {
+    "trades": [
+     "P4",
+     "P5",
+     "P6",
+     "P3",
+     "P7",
+     "P9",
+     "P8",
+     "P12",
+     "P13",
+     "P14",
+     "P20",
+     "P21",
+     "P22",
+     "P30",
+     "P28",
+     "P32",
+     "P33",
+     "P31",
+     "P37",
+     "P40"
+    ],
+    "n_trades": 23,
+    "loss_usd": 117.4547,
+    "notes": [
+     "P4 expected 2.74 realised -2.62",
+     "P5 expected 0.04 realised -0.00",
+     "P6 expected 6.02 realised 0.70",
+     "P3 expected 15.49 realised 3.53",
+     "P7 expected 2.21 realised 0.41",
+     "P9 expected 6.68 realised 0.64",
+     "P8 expected 15.35 realised 5.81",
+     "P12 expected 3.34 realised 1.19",
+     "P13 expected 3.42 realised 0.13",
+     "P14 expected 1.31 realised 0.06"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FC-1",
+    "H-REV-2",
+    "H-REV-3"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0086",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "basis_divergence",
+   "description": "Price/basis P&L between legs offset the funding.",
+   "root_cause": "The two legs' prices did not move together (perp premium/discount changed).",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P7",
+     "P9",
+     "P14",
+     "P23",
+     "P32",
+     "P40",
+     "P38",
+     "P41"
+    ],
+    "n_trades": 9,
+    "loss_usd": 167.1655,
+    "notes": [
+     "P1 basis -48.59 exit leg_liquidated",
+     "P7 basis -33.05 exit leg_liquidated",
+     "P9 basis -2.05 exit carry_below_exit",
+     "P14 basis -0.46 exit carry_below_exit",
+     "P23 basis -0.53 exit leg_liquidated",
+     "P32 basis -6.70 exit carry_below_exit",
+     "P40 basis -0.83 exit carry_below_exit",
+     "P38 basis -64.08 exit end_of_test",
+     "P41 basis -10.86 exit end_of_test"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-BAS-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0087",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "liquidation",
+   "description": "A leg was liquidated (margin ran out on one venue).",
+   "root_cause": "Leverage left too little margin for an intra-bar move on a single venue; the hedge on the other venue did not help.",
+   "evidence": {
+    "trades": [
+     "P1",
+     "P7",
+     "P23",
+     "P26",
+     "P27"
+    ],
+    "n_trades": 5,
+    "loss_usd": 32.3134,
+    "notes": [
+     "P1 liquidated legs 1 loss 8.70",
+     "P7 liquidated legs 1 loss 5.13",
+     "P23 liquidated legs 1 loss 0.38",
+     "P26 liquidated legs 1 loss 13.61",
+     "P27 liquidated legs 1 loss 4.49"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-LIQ-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0088",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "poor_sizing",
+   "description": "Orders hit the liquidity cap or were too small to place.",
+   "root_cause": "Orders hit the liquidity cap or were too small to place.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "liquidity-capped entries 22, skipped 2309"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0089",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "settlement_assumption",
+   "description": "A settlement was not credited because the position did not qualify.",
+   "root_cause": "A settlement was not credited because the position did not qualify.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "8 settlements not credited (boundary rule)"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-FEE-2"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0090",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "exchange_failure",
+   "description": "A leg failed to fill or close because the venue/data was unavailable.",
+   "root_cause": "A leg failed to fill or close because the venue/data was unavailable.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 0.0,
+    "notes": [
+     "leg failures 2, deferred closes 0"
+    ]
+   },
+   "severity": "low",
+   "corrective_action": [
+    "H-SIZE-1"
+   ],
+   "validation_status": "open"
+  },
+  {
+   "id": "F-0091",
+   "date": "2026-12-18T18:28:33Z",
+   "strategy_version": "portfolio-v1.0-baseline+custom",
+   "experiment_id": "BT:20261218T182833Z-portfolio",
+   "window": "full",
+   "category": "negative_net",
+   "description": "Strategy lost money overall after costs.",
+   "root_cause": "Aggregate of the trade-level failures above.",
+   "evidence": {
+    "trades": [],
+    "n_trades": 0,
+    "loss_usd": 301.8599,
+    "notes": [
+     "net -301.86"
+    ]
+   },
+   "severity": "high",
+   "corrective_action": [
+    "H-FEE-1",
+    "H-REV-1"
+   ],
+   "validation_status": "open"
+  }
+ ]
+}

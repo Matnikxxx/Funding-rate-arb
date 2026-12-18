@@ -35,6 +35,7 @@ def collect(cfg, store: Store, exchange_names, assets, days, end_ms=None, spot=T
         try:
             specs = ex.contracts()
             store.save_specs(name, specs, end_ms)
+            er["spec_source"] = getattr(ex, "spec_source", "exchange_api")
         except ExchangeError as e:
             er["error"] = str(e)
             log.warning("%s contracts failed: %s", name, e)

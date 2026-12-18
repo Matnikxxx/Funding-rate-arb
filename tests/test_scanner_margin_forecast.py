@@ -143,3 +143,15 @@ def test_forecast_is_causal():
     y[200:] += 1.0
     for m in forecast.METHODS:
         assert forecast.predict(x[:150], m) == forecast.predict(y[:150], m)
+
+
+def test_breakeven_limit_uses_8h_equivalent_settlements_for_hourly_venues():
+    # regression: a 1h venue needing 40 hourly settlements (= 5 eight-hour ones) to break even must pass max 9
+    from fundarb import config
+    from fundarb.strategies import FundingStrategy
+    s = FundingStrategy({}, config.load())
+    k = ("hyperliquid", "BTC")
+    c = s._cand(None, 0, "perp_perp", "BTC", [k, ("okx", "BTC")], {}, 5e-5, 0.002, 1.0, 1.0, [], 1, 0.0)
+    assert c is not None and round(c["breakeven_settlements"]) == 40
+    assert s._cand(None, 0, "perp_perp", "BTC", [k, ("okx", "BTC")], {}, 5e-5, 0.0024 * 1.0, 1.0, 1.0, [], 1, 0.0) is not None
+    assert s._cand(None, 0, "perp_perp", "BTC", [k, ("okx", "BTC")], {}, 5e-5, 0.0040, 1.0, 1.0, [], 1, 0.0) is None   # 80 h = 10 x 8h

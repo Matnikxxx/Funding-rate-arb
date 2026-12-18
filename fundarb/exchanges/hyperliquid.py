@@ -18,7 +18,7 @@ class Hyperliquid(Exchange):
     spot_fees = {}
 
     def __init__(self, http=None):
-        super().__init__(http or Http(BASE, min_interval_s=0.25))
+        super().__init__(http or Http(BASE, min_interval_s=0.6))
         self._meta = None
 
     @staticmethod
@@ -74,10 +74,13 @@ class Hyperliquid(Exchange):
             if last <= a or len(rows) < 500:
                 break
             a = last + 1
+            if a >= end_ms:
+                break
         return sorted(out.values(), key=lambda e: e.ts)
 
     def perp_bars(self, native, start_ms, end_ms):
-        out, a = {}, start_ms
+        # the API serves only the most recent 5000 candles; asking for older ones returns HTTP 500
+        out, a = {}, max(start_ms, end_ms - 4990 * HOUR_MS)
         for _ in range(200):
             rows = self._info({"type": "candleSnapshot", "req": {"coin": native, "interval": "1h", "startTime": a, "endTime": end_ms}})
             if not rows:
@@ -88,6 +91,8 @@ class Hyperliquid(Exchange):
             if last <= a or len(rows) < 500:
                 break
             a = last + HOUR_MS
+            if a >= end_ms:     # an empty window (start >= end) is answered with HTTP 500
+                break
         return sorted(out.values(), key=lambda b: b.ts), "last"
 
     def perp_book(self, native, depth=20, spec=None):

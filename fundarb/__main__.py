@@ -117,9 +117,9 @@ def cmd_scan(cfg, a):
 
 def _params(fam, a):
     from .versioning import FAMILIES, Versions
-    if a.params:
-        return "custom", json.loads(a.params)
     v = Versions().current(fam)
+    if a.params:        # overrides on top of the family's current version, recorded as a custom (unversioned) run
+        return f"{v['id']}+custom", {**v["params"], **json.loads(a.params)}
     return v["id"], v["params"]
 
 
@@ -193,7 +193,8 @@ def cmd_forecast(cfg, a):
 def cmd_paper(cfg, a):
     from .paper import run_session
     vid, p = _params(a.family, a)
-    r = run_session(cfg, a.minutes, a.interval, a.exchanges or cfg["universe"]["exchanges"], a.assets or cfg["universe"]["assets"], p, reset=a.reset)
+    r = run_session(cfg, a.minutes, a.interval, a.exchanges or cfg["universe"]["exchanges"], a.assets or cfg["universe"]["assets"], p,
+                    reset=a.reset, version=vid)
     print(json.dumps(r, indent=1, default=str))
 
 

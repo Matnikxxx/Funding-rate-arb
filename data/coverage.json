@@ -1,0 +1,1902 @@
+{
+ "funding/binance/BTCUSDT": {
+  "kind": "funding",
+  "exchange": "binance",
+  "native": "BTCUSDT",
+  "rows": 1041,
+  "first": 1766102400000,
+  "last": 1796054400000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1041
+  },
+  "price_kind": null
+ },
+ "funding/binance/DOGEUSDT": {
+  "kind": "funding",
+  "exchange": "binance",
+  "native": "DOGEUSDT",
+  "rows": 1041,
+  "first": 1766102400000,
+  "last": 1796054400000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1041
+  },
+  "price_kind": null
+ },
+ "funding/binance/ETHUSDT": {
+  "kind": "funding",
+  "exchange": "binance",
+  "native": "ETHUSDT",
+  "rows": 1041,
+  "first": 1766102400000,
+  "last": 1796054400000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1041
+  },
+  "price_kind": null
+ },
+ "funding/binance/SOLUSDT": {
+  "kind": "funding",
+  "exchange": "binance",
+  "native": "SOLUSDT",
+  "rows": 1041,
+  "first": 1766102400000,
+  "last": 1796054400000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1041
+  },
+  "price_kind": null
+ },
+ "funding/binance/XRPUSDT": {
+  "kind": "funding",
+  "exchange": "binance",
+  "native": "XRPUSDT",
+  "rows": 1041,
+  "first": 1766102400000,
+  "last": 1796054400000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1041
+  },
+  "price_kind": null
+ },
+ "funding/bitget/BTCUSDT": {
+  "kind": "funding",
+  "exchange": "bitget",
+  "native": "BTCUSDT",
+  "rows": 271,
+  "first": 1789833600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 271
+  },
+  "price_kind": null
+ },
+ "funding/bitget/DOGEUSDT": {
+  "kind": "funding",
+  "exchange": "bitget",
+  "native": "DOGEUSDT",
+  "rows": 271,
+  "first": 1789833600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 271
+  },
+  "price_kind": null
+ },
+ "funding/bitget/ETHUSDT": {
+  "kind": "funding",
+  "exchange": "bitget",
+  "native": "ETHUSDT",
+  "rows": 271,
+  "first": 1789833600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 271
+  },
+  "price_kind": null
+ },
+ "funding/bitget/SOLUSDT": {
+  "kind": "funding",
+  "exchange": "bitget",
+  "native": "SOLUSDT",
+  "rows": 271,
+  "first": 1789833600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 271
+  },
+  "price_kind": null
+ },
+ "funding/bitget/XRPUSDT": {
+  "kind": "funding",
+  "exchange": "bitget",
+  "native": "XRPUSDT",
+  "rows": 271,
+  "first": 1789833600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 271
+  },
+  "price_kind": null
+ },
+ "funding/gate/BTC_USDT": {
+  "kind": "funding",
+  "exchange": "gate",
+  "native": "BTC_USDT",
+  "rows": 537,
+  "first": 1782172801000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 537
+  },
+  "price_kind": null
+ },
+ "funding/gate/DOGE_USDT": {
+  "kind": "funding",
+  "exchange": "gate",
+  "native": "DOGE_USDT",
+  "rows": 537,
+  "first": 1782172802000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 537
+  },
+  "price_kind": null
+ },
+ "funding/gate/ETH_USDT": {
+  "kind": "funding",
+  "exchange": "gate",
+  "native": "ETH_USDT",
+  "rows": 537,
+  "first": 1782172802000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 537
+  },
+  "price_kind": null
+ },
+ "funding/gate/SOL_USDT": {
+  "kind": "funding",
+  "exchange": "gate",
+  "native": "SOL_USDT",
+  "rows": 537,
+  "first": 1782172802000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 537
+  },
+  "price_kind": null
+ },
+ "funding/gate/XRP_USDT": {
+  "kind": "funding",
+  "exchange": "gate",
+  "native": "XRP_USDT",
+  "rows": 537,
+  "first": 1782172803000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 537
+  },
+  "price_kind": null
+ },
+ "funding/hyperliquid/BTC": {
+  "kind": "funding",
+  "exchange": "hyperliquid",
+  "native": "BTC",
+  "rows": 8766,
+  "first": 1766062800003,
+  "last": 1797616800037,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "funding/hyperliquid/DOGE": {
+  "kind": "funding",
+  "exchange": "hyperliquid",
+  "native": "DOGE",
+  "rows": 8766,
+  "first": 1766062800003,
+  "last": 1797616800037,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "funding/hyperliquid/ETH": {
+  "kind": "funding",
+  "exchange": "hyperliquid",
+  "native": "ETH",
+  "rows": 8761,
+  "first": 1766080800080,
+  "last": 1797616800037,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8761
+  },
+  "price_kind": null
+ },
+ "funding/hyperliquid/SOL": {
+  "kind": "funding",
+  "exchange": "hyperliquid",
+  "native": "SOL",
+  "rows": 8766,
+  "first": 1766062800003,
+  "last": 1797616800037,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "funding/hyperliquid/XRP": {
+  "kind": "funding",
+  "exchange": "hyperliquid",
+  "native": "XRP",
+  "rows": 8766,
+  "first": 1766062800003,
+  "last": 1797616800037,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "funding/kraken/PF_DOGEUSD": {
+  "kind": "funding",
+  "exchange": "kraken",
+  "native": "PF_DOGEUSD",
+  "rows": 8763,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 3,
+  "missing_points": 3,
+  "largest_gaps": [
+   {
+    "from": 1770202800000,
+    "to": 1770210000000,
+    "missing": 1
+   },
+   {
+    "from": 1771002000000,
+    "to": 1771009200000,
+    "missing": 1
+   },
+   {
+    "from": 1793325600000,
+    "to": 1793332800000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8763
+  },
+  "price_kind": null
+ },
+ "funding/kraken/PF_ETHUSD": {
+  "kind": "funding",
+  "exchange": "kraken",
+  "native": "PF_ETHUSD",
+  "rows": 8762,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 4,
+  "missing_points": 4,
+  "largest_gaps": [
+   {
+    "from": 1770202800000,
+    "to": 1770210000000,
+    "missing": 1
+   },
+   {
+    "from": 1771002000000,
+    "to": 1771009200000,
+    "missing": 1
+   },
+   {
+    "from": 1778302800000,
+    "to": 1778310000000,
+    "missing": 1
+   },
+   {
+    "from": 1793325600000,
+    "to": 1793332800000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8762
+  },
+  "price_kind": null
+ },
+ "funding/kraken/PF_SOLUSD": {
+  "kind": "funding",
+  "exchange": "kraken",
+  "native": "PF_SOLUSD",
+  "rows": 8763,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 3,
+  "missing_points": 3,
+  "largest_gaps": [
+   {
+    "from": 1770202800000,
+    "to": 1770210000000,
+    "missing": 1
+   },
+   {
+    "from": 1771002000000,
+    "to": 1771009200000,
+    "missing": 1
+   },
+   {
+    "from": 1793325600000,
+    "to": 1793332800000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8763
+  },
+  "price_kind": null
+ },
+ "funding/kraken/PF_XBTUSD": {
+  "kind": "funding",
+  "exchange": "kraken",
+  "native": "PF_XBTUSD",
+  "rows": 8762,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 4,
+  "missing_points": 4,
+  "largest_gaps": [
+   {
+    "from": 1770202800000,
+    "to": 1770210000000,
+    "missing": 1
+   },
+   {
+    "from": 1771002000000,
+    "to": 1771009200000,
+    "missing": 1
+   },
+   {
+    "from": 1778302800000,
+    "to": 1778310000000,
+    "missing": 1
+   },
+   {
+    "from": 1793325600000,
+    "to": 1793332800000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8762
+  },
+  "price_kind": null
+ },
+ "funding/kraken/PF_XRPUSD": {
+  "kind": "funding",
+  "exchange": "kraken",
+  "native": "PF_XRPUSD",
+  "rows": 8763,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 3,
+  "missing_points": 3,
+  "largest_gaps": [
+   {
+    "from": 1770202800000,
+    "to": 1770210000000,
+    "missing": 1
+   },
+   {
+    "from": 1771002000000,
+    "to": 1771009200000,
+    "missing": 1
+   },
+   {
+    "from": 1793325600000,
+    "to": 1793332800000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8763
+  },
+  "price_kind": null
+ },
+ "funding/kucoin/DOGEUSDTM": {
+  "kind": "funding",
+  "exchange": "kucoin",
+  "native": "DOGEUSDTM",
+  "rows": 1096,
+  "first": 1766073600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1096
+  },
+  "price_kind": null
+ },
+ "funding/kucoin/ETHUSDTM": {
+  "kind": "funding",
+  "exchange": "kucoin",
+  "native": "ETHUSDTM",
+  "rows": 1096,
+  "first": 1766073600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1096
+  },
+  "price_kind": null
+ },
+ "funding/kucoin/SOLUSDTM": {
+  "kind": "funding",
+  "exchange": "kucoin",
+  "native": "SOLUSDTM",
+  "rows": 1096,
+  "first": 1766073600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1096
+  },
+  "price_kind": null
+ },
+ "funding/kucoin/XBTUSDTM": {
+  "kind": "funding",
+  "exchange": "kucoin",
+  "native": "XBTUSDTM",
+  "rows": 1096,
+  "first": 1766073600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1096
+  },
+  "price_kind": null
+ },
+ "funding/kucoin/XRPUSDTM": {
+  "kind": "funding",
+  "exchange": "kucoin",
+  "native": "XRPUSDTM",
+  "rows": 1096,
+  "first": 1766073600000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 1096
+  },
+  "price_kind": null
+ },
+ "funding/okx/BTC-USDT-SWAP": {
+  "kind": "funding",
+  "exchange": "okx",
+  "native": "BTC-USDT-SWAP",
+  "rows": 284,
+  "first": 1789459200000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 284
+  },
+  "price_kind": null
+ },
+ "funding/okx/DOGE-USDT-SWAP": {
+  "kind": "funding",
+  "exchange": "okx",
+  "native": "DOGE-USDT-SWAP",
+  "rows": 283,
+  "first": 1789488000000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 283
+  },
+  "price_kind": null
+ },
+ "funding/okx/ETH-USDT-SWAP": {
+  "kind": "funding",
+  "exchange": "okx",
+  "native": "ETH-USDT-SWAP",
+  "rows": 283,
+  "first": 1789488000000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 283
+  },
+  "price_kind": null
+ },
+ "funding/okx/SOL-USDT-SWAP": {
+  "kind": "funding",
+  "exchange": "okx",
+  "native": "SOL-USDT-SWAP",
+  "rows": 283,
+  "first": 1789488000000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 283
+  },
+  "price_kind": null
+ },
+ "funding/okx/XRP-USDT-SWAP": {
+  "kind": "funding",
+  "exchange": "okx",
+  "native": "XRP-USDT-SWAP",
+  "rows": 284,
+  "first": 1789459200000,
+  "last": 1797609600000,
+  "expected_step_h": 8.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 284
+  },
+  "price_kind": null
+ },
+ "perp/binance/BTCUSDT": {
+  "kind": "perp",
+  "exchange": "binance",
+  "native": "BTCUSDT",
+  "rows": 8310,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 1,
+  "missing_points": 24,
+  "largest_gaps": [
+   {
+    "from": 1782687600000,
+    "to": 1782777600000,
+    "missing": 24
+   }
+  ],
+  "sources": {
+   "exchange_api": 8310
+  },
+  "price_kind": "mark"
+ },
+ "perp/binance/DOGEUSDT": {
+  "kind": "perp",
+  "exchange": "binance",
+  "native": "DOGEUSDT",
+  "rows": 8310,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 1,
+  "missing_points": 24,
+  "largest_gaps": [
+   {
+    "from": 1782687600000,
+    "to": 1782777600000,
+    "missing": 24
+   }
+  ],
+  "sources": {
+   "exchange_api": 8310
+  },
+  "price_kind": "mark"
+ },
+ "perp/binance/ETHUSDT": {
+  "kind": "perp",
+  "exchange": "binance",
+  "native": "ETHUSDT",
+  "rows": 8310,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 1,
+  "missing_points": 24,
+  "largest_gaps": [
+   {
+    "from": 1782687600000,
+    "to": 1782777600000,
+    "missing": 24
+   }
+  ],
+  "sources": {
+   "exchange_api": 8310
+  },
+  "price_kind": "mark"
+ },
+ "perp/binance/SOLUSDT": {
+  "kind": "perp",
+  "exchange": "binance",
+  "native": "SOLUSDT",
+  "rows": 8310,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 1,
+  "missing_points": 24,
+  "largest_gaps": [
+   {
+    "from": 1782687600000,
+    "to": 1782777600000,
+    "missing": 24
+   }
+  ],
+  "sources": {
+   "exchange_api": 8310
+  },
+  "price_kind": "mark"
+ },
+ "perp/binance/XRPUSDT": {
+  "kind": "perp",
+  "exchange": "binance",
+  "native": "XRPUSDT",
+  "rows": 8310,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 1,
+  "missing_points": 24,
+  "largest_gaps": [
+   {
+    "from": 1782687600000,
+    "to": 1782777600000,
+    "missing": 24
+   }
+  ],
+  "sources": {
+   "exchange_api": 8310
+  },
+  "price_kind": "mark"
+ },
+ "perp/bitget/BTCUSDT": {
+  "kind": "perp",
+  "exchange": "bitget",
+  "native": "BTCUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": "mark"
+ },
+ "perp/bitget/DOGEUSDT": {
+  "kind": "perp",
+  "exchange": "bitget",
+  "native": "DOGEUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": "mark"
+ },
+ "perp/bitget/ETHUSDT": {
+  "kind": "perp",
+  "exchange": "bitget",
+  "native": "ETHUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": "mark"
+ },
+ "perp/bitget/SOLUSDT": {
+  "kind": "perp",
+  "exchange": "bitget",
+  "native": "SOLUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": "mark"
+ },
+ "perp/bitget/XRPUSDT": {
+  "kind": "perp",
+  "exchange": "bitget",
+  "native": "XRPUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": "mark"
+ },
+ "perp/gate/BTC_USDT": {
+  "kind": "perp",
+  "exchange": "gate",
+  "native": "BTC_USDT",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/gate/DOGE_USDT": {
+  "kind": "perp",
+  "exchange": "gate",
+  "native": "DOGE_USDT",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/gate/ETH_USDT": {
+  "kind": "perp",
+  "exchange": "gate",
+  "native": "ETH_USDT",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/gate/SOL_USDT": {
+  "kind": "perp",
+  "exchange": "gate",
+  "native": "SOL_USDT",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/gate/XRP_USDT": {
+  "kind": "perp",
+  "exchange": "gate",
+  "native": "XRP_USDT",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/hyperliquid/BTC": {
+  "kind": "perp",
+  "exchange": "hyperliquid",
+  "native": "BTC",
+  "rows": 4991,
+  "first": 1779649200000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 4991
+  },
+  "price_kind": "last"
+ },
+ "perp/hyperliquid/DOGE": {
+  "kind": "perp",
+  "exchange": "hyperliquid",
+  "native": "DOGE",
+  "rows": 4991,
+  "first": 1779649200000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 4991
+  },
+  "price_kind": "last"
+ },
+ "perp/hyperliquid/ETH": {
+  "kind": "perp",
+  "exchange": "hyperliquid",
+  "native": "ETH",
+  "rows": 4991,
+  "first": 1779649200000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 4991
+  },
+  "price_kind": "last"
+ },
+ "perp/hyperliquid/SOL": {
+  "kind": "perp",
+  "exchange": "hyperliquid",
+  "native": "SOL",
+  "rows": 4991,
+  "first": 1779649200000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 4991
+  },
+  "price_kind": "last"
+ },
+ "perp/hyperliquid/XRP": {
+  "kind": "perp",
+  "exchange": "hyperliquid",
+  "native": "XRP",
+  "rows": 4991,
+  "first": 1779649200000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 4991
+  },
+  "price_kind": "last"
+ },
+ "perp/kraken/PF_DOGEUSD": {
+  "kind": "perp",
+  "exchange": "kraken",
+  "native": "PF_DOGEUSD",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/kraken/PF_ETHUSD": {
+  "kind": "perp",
+  "exchange": "kraken",
+  "native": "PF_ETHUSD",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/kraken/PF_SOLUSD": {
+  "kind": "perp",
+  "exchange": "kraken",
+  "native": "PF_SOLUSD",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/kraken/PF_XBTUSD": {
+  "kind": "perp",
+  "exchange": "kraken",
+  "native": "PF_XBTUSD",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/kraken/PF_XRPUSD": {
+  "kind": "perp",
+  "exchange": "kraken",
+  "native": "PF_XRPUSD",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/kucoin/DOGEUSDTM": {
+  "kind": "perp",
+  "exchange": "kucoin",
+  "native": "DOGEUSDTM",
+  "rows": 8759,
+  "first": 1766084400000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8759
+  },
+  "price_kind": "last"
+ },
+ "perp/kucoin/ETHUSDTM": {
+  "kind": "perp",
+  "exchange": "kucoin",
+  "native": "ETHUSDTM",
+  "rows": 8759,
+  "first": 1766084400000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8759
+  },
+  "price_kind": "last"
+ },
+ "perp/kucoin/SOLUSDTM": {
+  "kind": "perp",
+  "exchange": "kucoin",
+  "native": "SOLUSDTM",
+  "rows": 8759,
+  "first": 1766084400000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8759
+  },
+  "price_kind": "last"
+ },
+ "perp/kucoin/XBTUSDTM": {
+  "kind": "perp",
+  "exchange": "kucoin",
+  "native": "XBTUSDTM",
+  "rows": 8759,
+  "first": 1766084400000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8759
+  },
+  "price_kind": "last"
+ },
+ "perp/kucoin/XRPUSDTM": {
+  "kind": "perp",
+  "exchange": "kucoin",
+  "native": "XRPUSDTM",
+  "rows": 8759,
+  "first": 1766084400000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8759
+  },
+  "price_kind": "last"
+ },
+ "perp/okx/BTC-USDT-SWAP": {
+  "kind": "perp",
+  "exchange": "okx",
+  "native": "BTC-USDT-SWAP",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/okx/DOGE-USDT-SWAP": {
+  "kind": "perp",
+  "exchange": "okx",
+  "native": "DOGE-USDT-SWAP",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/okx/ETH-USDT-SWAP": {
+  "kind": "perp",
+  "exchange": "okx",
+  "native": "ETH-USDT-SWAP",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/okx/SOL-USDT-SWAP": {
+  "kind": "perp",
+  "exchange": "okx",
+  "native": "SOL-USDT-SWAP",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "perp/okx/XRP-USDT-SWAP": {
+  "kind": "perp",
+  "exchange": "okx",
+  "native": "XRP-USDT-SWAP",
+  "rows": 8765,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8765
+  },
+  "price_kind": "mark"
+ },
+ "spot/binance/BTCUSDT": {
+  "kind": "spot",
+  "exchange": "binance",
+  "native": "BTCUSDT",
+  "rows": 8334,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8334
+  },
+  "price_kind": null
+ },
+ "spot/binance/DOGEUSDT": {
+  "kind": "spot",
+  "exchange": "binance",
+  "native": "DOGEUSDT",
+  "rows": 8334,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8334
+  },
+  "price_kind": null
+ },
+ "spot/binance/ETHUSDT": {
+  "kind": "spot",
+  "exchange": "binance",
+  "native": "ETHUSDT",
+  "rows": 8334,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8334
+  },
+  "price_kind": null
+ },
+ "spot/binance/SOLUSDT": {
+  "kind": "spot",
+  "exchange": "binance",
+  "native": "SOLUSDT",
+  "rows": 8334,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8334
+  },
+  "price_kind": null
+ },
+ "spot/binance/XRPUSDT": {
+  "kind": "spot",
+  "exchange": "binance",
+  "native": "XRPUSDT",
+  "rows": 8334,
+  "first": 1766080800000,
+  "last": 1796079600000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8334
+  },
+  "price_kind": null
+ },
+ "spot/bitget/BTCUSDT": {
+  "kind": "spot",
+  "exchange": "bitget",
+  "native": "BTCUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": null
+ },
+ "spot/bitget/DOGEUSDT": {
+  "kind": "spot",
+  "exchange": "bitget",
+  "native": "DOGEUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": null
+ },
+ "spot/bitget/ETHUSDT": {
+  "kind": "spot",
+  "exchange": "bitget",
+  "native": "ETHUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": null
+ },
+ "spot/bitget/SOLUSDT": {
+  "kind": "spot",
+  "exchange": "bitget",
+  "native": "SOLUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": null
+ },
+ "spot/bitget/XRPUSDT": {
+  "kind": "spot",
+  "exchange": "bitget",
+  "native": "XRPUSDT",
+  "rows": 8722,
+  "first": 1766062800000,
+  "last": 1797613200000,
+  "expected_step_h": 1.0,
+  "gaps": 43,
+  "missing_points": 43,
+  "largest_gaps": [
+   {
+    "from": 1766476800000,
+    "to": 1766484000000,
+    "missing": 1
+   },
+   {
+    "from": 1767200400000,
+    "to": 1767207600000,
+    "missing": 1
+   },
+   {
+    "from": 1767924000000,
+    "to": 1767931200000,
+    "missing": 1
+   },
+   {
+    "from": 1768647600000,
+    "to": 1768654800000,
+    "missing": 1
+   },
+   {
+    "from": 1769371200000,
+    "to": 1769378400000,
+    "missing": 1
+   }
+  ],
+  "sources": {
+   "exchange_api": 8722
+  },
+  "price_kind": null
+ },
+ "spot/gate/BTC_USDT": {
+  "kind": "spot",
+  "exchange": "gate",
+  "native": "BTC_USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/gate/DOGE_USDT": {
+  "kind": "spot",
+  "exchange": "gate",
+  "native": "DOGE_USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/gate/ETH_USDT": {
+  "kind": "spot",
+  "exchange": "gate",
+  "native": "ETH_USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/gate/SOL_USDT": {
+  "kind": "spot",
+  "exchange": "gate",
+  "native": "SOL_USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/gate/XRP_USDT": {
+  "kind": "spot",
+  "exchange": "gate",
+  "native": "XRP_USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/kucoin/BTC-USDT": {
+  "kind": "spot",
+  "exchange": "kucoin",
+  "native": "BTC-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/kucoin/DOGE-USDT": {
+  "kind": "spot",
+  "exchange": "kucoin",
+  "native": "DOGE-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/kucoin/ETH-USDT": {
+  "kind": "spot",
+  "exchange": "kucoin",
+  "native": "ETH-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/kucoin/SOL-USDT": {
+  "kind": "spot",
+  "exchange": "kucoin",
+  "native": "SOL-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/kucoin/XRP-USDT": {
+  "kind": "spot",
+  "exchange": "kucoin",
+  "native": "XRP-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/okx/BTC-USDT": {
+  "kind": "spot",
+  "exchange": "okx",
+  "native": "BTC-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/okx/DOGE-USDT": {
+  "kind": "spot",
+  "exchange": "okx",
+  "native": "DOGE-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/okx/ETH-USDT": {
+  "kind": "spot",
+  "exchange": "okx",
+  "native": "ETH-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/okx/SOL-USDT": {
+  "kind": "spot",
+  "exchange": "okx",
+  "native": "SOL-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ },
+ "spot/okx/XRP-USDT": {
+  "kind": "spot",
+  "exchange": "okx",
+  "native": "XRP-USDT",
+  "rows": 8766,
+  "first": 1766062800000,
+  "last": 1797616800000,
+  "expected_step_h": 1.0,
+  "gaps": 0,
+  "missing_points": 0,
+  "largest_gaps": [],
+  "sources": {
+   "exchange_api": 8766
+  },
+  "price_kind": null
+ }
+}

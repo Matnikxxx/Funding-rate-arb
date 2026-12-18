@@ -1,0 +1,414 @@
+{
+ "paper_only": true,
+ "capital": 10000,
+ "cash": 5993.599363704757,
+ "created": 1797618560671,
+ "open_positions": [
+  {
+   "id": "PP1-1797618562313",
+   "type": "perp_perp",
+   "asset": "BTC",
+   "legs": [
+    {
+     "exchange": "hyperliquid",
+     "asset": "BTC",
+     "market": "perp",
+     "native": "BTC",
+     "qty": -0.06543333410819285,
+     "entry_fill": 45870.98375055137,
+     "entry_mid": 45875.5,
+     "margin": 1000.5346096954648,
+     "kind": "linear",
+     "contract_size": 1.0,
+     "price_ref": "oracle",
+     "fees": 1.350789390996006,
+     "slippage": 0.2955132590880513,
+     "funding_received": 0.0374744883604384,
+     "funding_paid": 0.0,
+     "settlements": 1,
+     "borrow": 0.0,
+     "exit_fill": null,
+     "exit_mid": null,
+     "liquidated": false,
+     "liquidation_loss": 0.0,
+     "open_ts": 1797618562313,
+     "close_ts": null,
+     "funding_log": []
+    },
+    {
+     "exchange": "kraken",
+     "asset": "BTC",
+     "market": "perp",
+     "native": "PF_XBTUSD",
+     "qty": 0.06543333410819285,
+     "entry_fill": 45844.98430726742,
+     "entry_mid": 22921.0,
+     "margin": 999.9284892863867,
+     "kind": "linear",
+     "contract_size": 1.0,
+     "price_ref": "mark",
+     "fees": 1.4997647344268343,
+     "slippage": 1499.992724268399,
+     "funding_received": 0.0,
+     "funding_paid": 0.0015691677090110565,
+     "settlements": 1,
+     "borrow": 0.0,
+     "exit_fill": null,
+     "exit_mid": null,
+     "liquidated": false,
+     "liquidation_loss": 0.0,
+     "open_ts": 1797618562313,
+     "close_ts": null,
+     "funding_log": []
+    }
+   ],
+   "open_ts": 1797618562313,
+   "meta": {
+    "key": "perp_perp:BTC:hyperliquid/kraken",
+    "notional": 3001.786918880401,
+    "expected_hourly_edge": 9.52892411954365e-06,
+    "sign": 1,
+    "net_apr_at_entry": 0.02931356628144813,
+    "short_key": [
+     "hyperliquid",
+     "BTC"
+    ],
+    "long_key": [
+     "kraken",
+     "BTC"
+    ],
+    "next_settle": {
+     "hyperliquid": 1797624000000,
+     "expected_rate_hyperliquid": 1.25e-05,
+     "kraken": 1797624000000,
+     "expected_rate_kraken": 5.229155346058584e-07
+    }
+   },
+   "close_ts": null,
+   "exit_reason": null
+  },
+  {
+   "id": "PP2-1797618562313",
+   "type": "perp_perp",
+   "asset": "ETH",
+   "legs": [
+    {
+     "exchange": "hyperliquid",
+     "asset": "ETH",
+     "market": "perp",
+     "native": "ETH",
+     "qty": -1.9955764721533935,
+     "entry_fill": 1503.436608394218,
+     "entry_mid": 1503.65,
+     "margin": 1000.1116930099732,
+     "kind": "linear",
+     "contract_size": 1.0,
+     "price_ref": "oracle",
+     "fees": 1.3502469525884289,
+     "slippage": 0.4258392678538611,
+     "funding_received": 0.037451981441138815,
+     "funding_paid": 0.0,
+     "settlements": 1,
+     "borrow": 0.0,
+     "exit_fill": null,
+     "exit_mid": null,
+     "liquidated": false,
+     "liquidation_loss": 0.0,
+     "open_ts": 1797618562313,
+     "close_ts": null,
+     "funding_log": []
+    },
+    {
+     "exchange": "gate",
+     "asset": "ETH",
+     "market": "perp",
+     "native": "ETH_USDT",
+     "qty": 1.9955764721533935,
+     "entry_fill": 1503.6230579730047,
+     "entry_mid": 1503.455,
+     "margin": 1000.1982658260887,
+     "kind": "linear",
+     "contract_size": 0.01,
+     "price_ref": "mark",
+     "fees": 1.5001347014118707,
+     "slippage": 0.33537253688618224,
+     "funding_received": 0.0,
+     "funding_paid": 0.0,
+     "settlements": 0,
+     "borrow": 0.0,
+     "exit_fill": null,
+     "exit_mid": null,
+     "liquidated": false,
+     "liquidation_loss": 0.0,
+     "open_ts": 1797618562313,
+     "close_ts": null,
+     "funding_log": []
+    }
+   ],
+   "open_ts": 1797618562313,
+   "meta": {
+    "key": "perp_perp:ETH:hyperliquid/gate",
+    "notional": 3000.6485623534504,
+    "expected_hourly_edge": 7.098117261904764e-06,
+    "sign": 1,
+    "net_apr_at_entry": 0.005929701823026484,
+    "short_key": [
+     "hyperliquid",
+     "ETH"
+    ],
+    "long_key": [
+     "gate",
+     "ETH"
+    ],
+    "next_settle": {
+     "hyperliquid": 1797624000000,
+     "expected_rate_hyperliquid": 1.25e-05,
+     "gate": 1797638400000,
+     "expected_rate_gate": 7.64e-05
+    }
+   },
+   "close_ts": null,
+   "exit_reason": null
+  }
+ ],
+ "closed": [],
+ "funding_events": [
+  {
+   "ts": 1797620400000,
+   "position": "PP1-1797618562313",
+   "exchange": "hyperliquid",
+   "asset": "BTC",
+   "rate": 1.25e-05,
+   "rate_source": "exchange_settled",
+   "ref_price": 45817.0,
+   "payment": 0.0374744883604384,
+   "expected_rate": 1.25e-05,
+   "expected_payment": 0.0374744883604384
+  },
+  {
+   "ts": 1797620400000,
+   "position": "PP1-1797618562313",
+   "exchange": "kraken",
+   "asset": "BTC",
+   "rate": 5.23929166667e-07,
+   "rate_source": "exchange_settled",
+   "ref_price": 45771.77311481547,
+   "payment": -0.0015691677090110565,
+   "expected_rate": 7.6097971149994285e-06,
+   "expected_payment": -0.022791340251099468
+  },
+  {
+   "ts": 1797620400000,
+   "position": "PP2-1797618562313",
+   "exchange": "hyperliquid",
+   "asset": "ETH",
+   "rate": 1.25e-05,
+   "rate_source": "exchange_settled",
+   "ref_price": 1501.4,
+   "payment": 0.037451981441138815,
+   "expected_rate": 1.25e-05,
+   "expected_payment": 0.037451981441138815
+  }
+ ],
+ "pending_settlements": [],
+ "liquidations": [],
+ "fills": [
+  {
+   "ts": 1797618562313,
+   "key": "perp_perp:BTC:hyperliquid/kraken",
+   "leg": "hyperliquid:perp",
+   "qty": -0.06543333410819285,
+   "px": 45870.98375055137,
+   "mid": 45875.5,
+   "fee": 1.350789390996006,
+   "levels": 1,
+   "complete": true
+  },
+  {
+   "ts": 1797618562313,
+   "key": "perp_perp:BTC:hyperliquid/kraken",
+   "leg": "kraken:perp",
+   "qty": 0.06543333410819285,
+   "px": 45844.98430726742,
+   "mid": 22921.0,
+   "fee": 1.4997647344268343,
+   "levels": 1,
+   "complete": true
+  },
+  {
+   "ts": 1797618562313,
+   "key": "perp_perp:ETH:hyperliquid/gate",
+   "leg": "hyperliquid:perp",
+   "qty": -1.9955764721533935,
+   "px": 1503.436608394218,
+   "mid": 1503.65,
+   "fee": 1.3502469525884289,
+   "levels": 1,
+   "complete": true
+  },
+  {
+   "ts": 1797618562313,
+   "key": "perp_perp:ETH:hyperliquid/gate",
+   "leg": "gate:perp",
+   "qty": 1.9955764721533935,
+   "px": 1503.6230579730047,
+   "mid": 1503.455,
+   "fee": 1.5001347014118707,
+   "levels": 1,
+   "complete": true
+  }
+ ],
+ "sessions": [
+  {
+   "start": 1797618562313,
+   "ticks": 35,
+   "version": "perp_perp-v1.0-baseline+custom",
+   "end": 1797620996704,
+   "stopped_by_signal": false
+  }
+ ],
+ "equity_curve": [
+  [
+   1797618562313,
+   9994.313461175308
+  ],
+  [
+   1797618632957,
+   9993.60285116954
+  ],
+  [
+   1797618702183,
+   9997.574118741983
+  ],
+  [
+   1797618772395,
+   9993.565619738933
+  ],
+  [
+   1797618841491,
+   9993.293002251678
+  ],
+  [
+   1797618910238,
+   9994.982633630325
+  ],
+  [
+   1797618980091,
+   9993.560265158876
+  ],
+  [
+   1797619049133,
+   9993.23864670595
+  ],
+  [
+   1797619119076,
+   9992.591377179837
+  ],
+  [
+   1797619188845,
+   9992.845783177625
+  ],
+  [
+   1797619258215,
+   9994.839790601905
+  ],
+  [
+   1797619327445,
+   9994.438474722778
+  ],
+  [
+   1797619397281,
+   9992.80148913389
+  ],
+  [
+   1797619467257,
+   9994.181466982023
+  ],
+  [
+   1797619536316,
+   9993.367042065418
+  ],
+  [
+   1797619605427,
+   9994.520678000072
+  ],
+  [
+   1797619674761,
+   9992.322602143438
+  ],
+  [
+   1797619744047,
+   9992.412588859936
+  ],
+  [
+   1797619814157,
+   9992.46063184912
+  ],
+  [
+   1797619883391,
+   9992.713750186158
+  ],
+  [
+   1797619953301,
+   9995.503441115145
+  ],
+  [
+   1797620022548,
+   9992.7175548407
+  ],
+  [
+   1797620092300,
+   9993.920122450476
+  ],
+  [
+   1797620161697,
+   9993.549454306269
+  ],
+  [
+   1797620230768,
+   9992.789176503426
+  ],
+  [
+   1797620300230,
+   9995.059181629982
+  ],
+  [
+   1797620369396,
+   9994.49312780558
+  ],
+  [
+   1797620438907,
+   9993.453230170753
+  ],
+  [
+   1797620509169,
+   9993.584041158647
+  ],
+  [
+   1797620581614,
+   9992.84177272191
+  ],
+  [
+   1797620651883,
+   9994.397808797294
+  ],
+  [
+   1797620721167,
+   9993.987535681941
+  ],
+  [
+   1797620790042,
+   9993.288212827778
+  ],
+  [
+   1797620859054,
+   9994.409707778876
+  ],
+  [
+   1797620927698,
+   9996.142670711763
+  ]
+ ],
+ "warnings": [],
+ "updated": 1797620996705
+}

@@ -25,8 +25,8 @@ class Gate(Exchange):
         for c in rows:
             base, quote = c["name"].split("_")[:2]
             out.append(ContractSpec("gate", c["name"], base.upper(), quote, quote, "linear", float(c["quanto_multiplier"]),
-                                    (f(c.get("funding_interval")) or 28800) / 3600, f(c.get("funding_cap_ratio")),
-                                    -f(c["funding_cap_ratio"]) if f(c.get("funding_cap_ratio")) else None, "mark",
+                                    (f(c.get("funding_interval")) or 28800) / 3600, f(c.get("funding_rate_limit")),
+                                    -f(c["funding_rate_limit"]) if f(c.get("funding_rate_limit")) else None, "mark",
                                     1.0, f(c.get("order_price_round")), f(c.get("leverage_max")), f(c.get("maintenance_rate")),
                                     not c.get("in_delisting", False), c["name"] if spot is None or c["name"] in spot else None))
         return out
@@ -72,7 +72,8 @@ class Gate(Exchange):
     def funding_history(self, native, start_ms, end_ms):
         def fetch(a, b):
             return self.parse_history(self.http.get("/futures/usdt/funding_rate", {"contract": native, "from": a // 1000, "to": b // 1000, "limit": 1000}), native)
-        return self.paginate_forward(fetch, start_ms, end_ms, 1000 * HOUR_MS)
+        # the endpoint rejects "from" older than 180 days
+        return self.paginate_forward(fetch, max(start_ms, end_ms - 179 * 24 * HOUR_MS), end_ms, 1000 * HOUR_MS)
 
     def _candles(self, path, params, start_ms, end_ms, parse):
         def fetch(a, b):

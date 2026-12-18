@@ -78,12 +78,13 @@ class KuCoin(Exchange):
             return self.parse_history(self.http.get("/api/v1/contract/funding-rates", {"symbol": native, "from": a, "to": b})["data"] or [], native)
         return self.paginate_forward(fetch, start_ms, end_ms, 100 * 8 * HOUR_MS)
 
+    # the futures kline endpoint returns at most 200 candles per request
     def perp_bars(self, native, start_ms, end_ms):
         from ..models import Bar
         def fetch(a, b):
             rows = self.http.get("/api/v1/kline/query", {"symbol": native, "granularity": 60, "from": a, "to": b})["data"] or []
             return [Bar(int(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4]), f(r[6]) if len(r) > 6 else None) for r in rows]
-        return self.paginate_forward(fetch, start_ms, end_ms, 480 * HOUR_MS), "last"
+        return self.paginate_forward(fetch, start_ms, end_ms, 199 * HOUR_MS), "last"
 
     def spot_bars(self, spot_native, start_ms, end_ms):
         from ..models import Bar

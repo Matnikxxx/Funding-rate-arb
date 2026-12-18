@@ -130,3 +130,15 @@ def test_paper_has_no_order_code():
     src = open(os.path.join(os.path.dirname(__file__), "..", "fundarb", "paper.py")).read().lower()
     for bad in ("create_order", "place_order", "api_key", "apikey", "secret", "signature", "withdraw"):
         assert bad not in src
+
+
+def test_paper_vs_backtest_per_day_comparison():
+    from fundarb.reports import paper_vs_backtest
+    st = {"sessions": [{"version": "perp_perp-v1.0-baseline"}], "equity_curve": [[0, 10000], [2 * 86_400_000, 10010]]}
+    rp = {"net_pnl": 10.0, "funding_received": 12.0, "funding_paid": 1.0, "settlements": 6}
+    bts = [{"id": "b1", "family": "perp_perp", "version": "perp_perp-v1.0-baseline", "synthetic_data": False,
+            "metrics": {"days": 100.0, "net_profit": 300.0, "total_funding_received": 500.0, "total_funding_paid": 50.0, "settlements": 300}}]
+    c = paper_vs_backtest(st, rp, bts)
+    row = {r["metric"]: r for r in c["rows"]}
+    assert c["backtest"] == "b1" and row["net_pnl"]["paper_per_day"] == 5.0 and row["net_pnl"]["backtest_per_day"] == 3.0
+    assert paper_vs_backtest({"sessions": []}, rp, bts) is None

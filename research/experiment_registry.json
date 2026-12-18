@@ -1,0 +1,2569 @@
+{
+ "experiments": [
+  {
+   "id": "EXP-0001",
+   "type": "evaluation",
+   "family": "spot_perp",
+   "version": "spot_perp-v1.0-baseline",
+   "at": "2026-12-18T17:58:47Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0013",
+    "F-0014"
+   ]
+  },
+  {
+   "id": "EXP-0002",
+   "type": "hypothesis_test",
+   "family": "spot_perp",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": null,
+   "parent_version": "spot_perp-v1.0-baseline",
+   "candidate_version": "spot_perp-v1.1",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T17:58:53Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0003",
+   "type": "hypothesis_test",
+   "family": "spot_perp",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": null,
+   "parent_version": "spot_perp-v1.0-baseline",
+   "candidate_version": "spot_perp-v1.2",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T17:58:58Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0004",
+   "type": "evaluation",
+   "family": "perp_perp",
+   "version": "perp_perp-v1.0-baseline",
+   "at": "2026-12-18T17:59:03Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0015",
+    "F-0016"
+   ]
+  },
+  {
+   "id": "EXP-0005",
+   "type": "hypothesis_test",
+   "family": "perp_perp",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": null,
+   "parent_version": "perp_perp-v1.0-baseline",
+   "candidate_version": "perp_perp-v1.1",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T17:59:14Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0006",
+   "type": "hypothesis_test",
+   "family": "perp_perp",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": null,
+   "parent_version": "perp_perp-v1.0-baseline",
+   "candidate_version": "perp_perp-v1.2",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T17:59:27Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 10.53529646005336,
+     "net_roi": 0.0010535296460052468,
+     "annualised_return": 0.004220782542653012,
+     "sharpe": 0.1367995117102546,
+     "sortino": 0.14038136248387476,
+     "max_drawdown": -0.025753306034077994,
+     "trades": 1,
+     "win_rate": 1.0,
+     "profit_factor": null,
+     "net_funding_income": 18.834019096196208,
+     "total_fees": 6.3357596637,
+     "total_slippage": 1.2699009724438999,
+     "total_borrow": 0.0,
+     "basis_pnl": -0.6930619999999337,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 133.2577839999999,
+     "accounting_residual": 9.841016890277388e-13,
+     "days": 91.25,
+     "capital_utilisation": 0.13699761024044238,
+     "avg_hold_h": 1002.0
+    }
+   },
+   "validation_full": {
+    "splits": {
+     "train": [
+      1766066400000,
+      1781838000000
+     ],
+     "validation": [
+      1781841600000,
+      1789725600000
+     ],
+     "test": [
+      1789729200000,
+      1797613200000
+     ]
+    },
+    "windows": {
+     "train": {
+      "net_profit": -10.585052796814125,
+      "net_roi": -0.001058505279681432,
+      "annualised_return": -0.002115407600472019,
+      "sharpe": -0.015105071237589453,
+      "sortino": -0.006993232748404141,
+      "max_drawdown": -0.027088568721788442,
+      "trades": 2,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "net_funding_income": 4.95990001475794,
+      "total_fees": 11.987482138799999,
+      "total_slippage": 4.8149266727717155,
+      "total_borrow": 0.0,
+      "basis_pnl": 1.2574560000001327,
+      "liquidation_events": 0,
+      "residual_directional_exposure_max_usd": 271.1700000000001,
+      "accounting_residual": -4.849454171562684e-13,
+      "days": 182.54,
+      "capital_utilisation": 0.028932241147767032,
+      "avg_hold_h": 230.5
+     },
+     "validation": {
+      "net_profit": 10.53529646005336,
+      "net_roi": 0.0010535296460052468,
+      "annualised_return": 0.004220782542653012,
+      "sharpe": 0.1367995117102546,
+      "sortino": 0.14038136248387476,
+      "max_drawdown": -0.025753306034077994,
+      "trades": 1,
+      "win_rate": 1.0,
+      "profit_factor": null,
+      "net_funding_income": 18.834019096196208,
+      "total_fees": 6.3357596637,
+      "total_slippage": 1.2699009724438999,
+      "total_borrow": 0.0,
+      "basis_pnl": -0.6930619999999337,
+      "liquidation_events": 0,
+      "residual_directional_exposure_max_usd": 133.2577839999999,
+      "accounting_residual": 9.841016890277388e-13,
+      "days": 91.25,
+      "capital_utilisation": 0.13699761024044238,
+      "avg_hold_h": 1002.0
+     },
+     "test": {
+      "net_profit": -3.0529853328644094,
+      "net_roi": -0.0003052985332864244,
+      "annualised_return": -0.0012206349264296534,
+      "sharpe": -0.027655721924217728,
+      "sortino": -0.02078556823008694,
+      "max_drawdown": -0.013355619184804879,
+      "trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "net_funding_income": 4.29730167642811,
+      "total_fees": 6.1990770429,
+      "total_slippage": 1.11944896639316,
+      "total_borrow": 0.0,
+      "basis_pnl": -0.031760999999789874,
+      "liquidation_events": 0,
+      "residual_directional_exposure_max_usd": 130.65769599999976,
+      "accounting_residual": 4.303224443447107e-13,
+      "days": 91.25,
+      "capital_utilisation": 0.055182938225616866,
+      "avg_hold_h": 408.0
+     }
+    },
+    "parent_test": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "walk_forward": {
+     "folds": [
+      {
+       "fold": 0,
+       "train": [
+        1777899600000,
+        1781838000000
+       ],
+       "test": [
+        1781841600000,
+        1785780000000
+       ],
+       "selected": {
+        "entry_min_apr": 0.09
+       },
+       "test_metrics": {
+        "net_profit": -8.186854830699303,
+        "net_roi": -0.0008186854830699586,
+        "annualised_return": -0.006536696900013239,
+        "sharpe": -5.046546826215285,
+        "sortino": -2.903845554308706,
+        "max_drawdown": -0.0008186854830699586,
+        "trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "net_funding_income": -0.9838465936383862,
+        "total_fees": 6.2283945567000005,
+        "total_slippage": 1.0397276803608617,
+        "total_borrow": 0.0,
+        "basis_pnl": 0.06511400000007939,
+        "liquidation_events": 0,
+        "residual_directional_exposure_max_usd": 1.6743599999999788,
+        "accounting_residual": -1.3500311979441904e-13,
+        "days": 45.58,
+        "capital_utilisation": 0.045869472409049455,
+        "avg_hold_h": 169.0
+       }
+      },
+      {
+       "fold": 1,
+       "train": [
+        1781841600000,
+        1785780000000
+       ],
+       "test": [
+        1785783600000,
+        1789722000000
+       ],
+       "selected": {
+        "entry_min_apr": 0.045
+       },
+       "test_metrics": {
+        "net_profit": 0.0,
+        "net_roi": 0.0,
+        "annualised_return": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "max_drawdown": 0.0,
+        "trades": 0,
+        "win_rate": null,
+        "profit_factor": null,
+        "net_funding_income": 0.0,
+        "total_fees": 0.0,
+        "total_slippage": 0.0,
+        "total_borrow": 0.0,
+        "basis_pnl": 0.0,
+        "liquidation_events": 0,
+        "residual_directional_exposure_max_usd": 0.0,
+        "accounting_residual": 0.0,
+        "days": 45.58,
+        "capital_utilisation": 0.0,
+        "avg_hold_h": null
+       }
+      },
+      {
+       "fold": 2,
+       "train": [
+        1785783600000,
+        1789722000000
+       ],
+       "test": [
+        1789725600000,
+        1793664000000
+       ],
+       "selected": {
+        "entry_min_apr": 0.045
+       },
+       "test_metrics": {
+        "net_profit": -3.0529853328644094,
+        "net_roi": -0.0003052985332864244,
+        "annualised_return": -0.0024420071692000667,
+        "sharpe": -0.03868601649438185,
+        "sortino": -0.04111927628125894,
+        "max_drawdown": -0.013355619184804879,
+        "trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "net_funding_income": 4.29730167642811,
+        "total_fees": 6.1990770429,
+        "total_slippage": 1.11944896639316,
+        "total_borrow": 0.0,
+        "basis_pnl": -0.031760999999789874,
+        "liquidation_events": 0,
+        "residual_directional_exposure_max_usd": 130.65769599999976,
+        "accounting_residual": 4.303224443447107e-13,
+        "days": 45.58,
+        "capital_utilisation": 0.11036587645123376,
+        "avg_hold_h": 408.0
+       }
+      },
+      {
+       "fold": 3,
+       "train": [
+        1789725600000,
+        1793664000000
+       ],
+       "test": [
+        1793667600000,
+        1797613200000
+       ],
+       "selected": {
+        "entry_min_apr": 0.09
+       },
+       "test_metrics": {
+        "net_profit": 0.0,
+        "net_roi": 0.0,
+        "annualised_return": 0.0,
+        "sharpe": null,
+        "sortino": null,
+        "max_drawdown": 0.0,
+        "trades": 0,
+        "win_rate": null,
+        "profit_factor": null,
+        "net_funding_income": 0.0,
+        "total_fees": 0.0,
+        "total_slippage": 0.0,
+        "total_borrow": 0.0,
+        "basis_pnl": 0.0,
+        "liquidation_events": 0,
+        "residual_directional_exposure_max_usd": 0.0,
+        "accounting_residual": 0.0,
+        "days": 45.67,
+        "capital_utilisation": 0.0,
+        "avg_hold_h": null
+       }
+      }
+     ],
+     "positive_share": 0.0,
+     "total_net": -11.239840163563713
+    },
+    "sensitivity": {
+     "rows": [
+      {
+       "param": "entry_min_apr",
+       "value": 0.041999999999999996,
+       "factor": 0.7,
+       "net_profit": 10.53529646005336,
+       "sharpe": 0.1367995117102546,
+       "trades": 1
+      },
+      {
+       "param": "entry_min_apr",
+       "value": 0.078,
+       "factor": 1.3,
+       "net_profit": -8.186854830699303,
+       "sharpe": -3.5064313889339593,
+       "trades": 1
+      },
+      {
+       "param": "horizon_h",
+       "value": 504,
+       "factor": 0.7,
+       "net_profit": -8.186854830699303,
+       "sharpe": -3.5064313889339593,
+       "trades": 1
+      },
+      {
+       "param": "horizon_h",
+       "value": 936,
+       "factor": 1.3,
+       "net_profit": 10.53529646005336,
+       "sharpe": 0.1367995117102546,
+       "trades": 1
+      },
+      {
+       "param": "min_persistence",
+       "value": 0.42,
+       "factor": 0.7,
+       "net_profit": 10.53529646005336,
+       "sharpe": 0.1367995117102546,
+       "trades": 1
+      },
+      {
+       "param": "min_persistence",
+       "value": 0.78,
+       "factor": 1.3,
+       "net_profit": 10.53529646005336,
+       "sharpe": 0.1367995117102546,
+       "trades": 1
+      },
+      {
+       "param": "lookback_settlements",
+       "value": 15,
+       "factor": 0.7,
+       "net_profit": 10.53529646005336,
+       "sharpe": 0.1367995117102546,
+       "trades": 1
+      },
+      {
+       "param": "lookback_settlements",
+       "value": 27,
+       "factor": 1.3,
+       "net_profit": 8.960867361814962,
+       "sharpe": 0.09817606044332503,
+       "trades": 1
+      },
+      {
+       "param": "max_breakeven_settlements",
+       "value": 21,
+       "factor": 0.7,
+       "net_profit": -8.186854830699303,
+       "sharpe": -3.5064313889339593,
+       "trades": 1
+      },
+      {
+       "param": "max_breakeven_settlements",
+       "value": 39,
+       "factor": 1.3,
+       "net_profit": -42.12720539073052,
+       "sharpe": -0.035949238103553154,
+       "trades": 6
+      }
+     ],
+     "profitable_share": 0.6
+    },
+    "cost_stress_test": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "outage_stress_test": {
+     "net_profit": -3.0529853328644094,
+     "net_roi": -0.0003052985332864244,
+     "annualised_return": -0.0012206349264296534,
+     "sharpe": -0.027655721924217728,
+     "sortino": -0.02078556823008694,
+     "max_drawdown": -0.013355619184804879,
+     "trades": 1,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_funding_income": 4.29730167642811,
+     "total_fees": 6.1990770429,
+     "total_slippage": 1.11944896639316,
+     "total_borrow": 0.0,
+     "basis_pnl": -0.031760999999789874,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 130.65769599999976,
+     "accounting_residual": 4.303224443447107e-13,
+     "days": 91.25,
+     "capital_utilisation": 0.055182938225616866,
+     "avg_hold_h": 408.0
+    },
+    "regimes_test": {
+     "funding_low": {
+      "days": 80,
+      "pnl": -34.37475730599181,
+      "positive_days": 7
+     },
+     "low_vol": {
+      "days": 34,
+      "pnl": -183.0395115935553,
+      "positive_days": 2
+     },
+     "funding_normal": {
+      "days": 1,
+      "pnl": 0.0,
+      "positive_days": 0
+     },
+     "high_vol": {
+      "days": 58,
+      "pnl": 148.66475428756348,
+      "positive_days": 5
+     },
+     "funding_negative": {
+      "days": 11,
+      "pnl": 0.0,
+      "positive_days": 0
+     }
+    },
+    "gates": {
+     "1_correctness": {
+      "pass": true,
+      "detail": "equity change equals the sum of per-trade net P&L in every window"
+     },
+     "2_costs": {
+      "pass": false,
+      "detail": "test net -3.05; with costs x1.5: 0.00"
+     },
+     "3_data_quality": {
+      "pass": true,
+      "detail": "35 instruments, all with settled funding history"
+     },
+     "4_out_of_sample": {
+      "pass": false,
+      "detail": "test trades=1 sharpe=-0.027655721924217728"
+     },
+     "5_walk_forward": {
+      "pass": false,
+      "detail": "0% folds positive, total -11.24"
+     },
+     "6_risk": {
+      "pass": false,
+      "detail": "maxDD test -0.013355619184804879, liquidations [0, 0, 0], max residual 271.17"
+     },
+     "7_sensitivity": {
+      "pass": false,
+      "detail": "60% of perturbations profitable"
+     },
+     "8_vs_baseline": {
+      "pass": false,
+      "detail": "test net -3.05 vs parent 0.00"
+     },
+     "all_pass": false
+    }
+   },
+   "decision": "rejected",
+   "reason": "beat parent on validation but failed gates ['2_costs', '4_out_of_sample', '5_walk_forward', '6_risk', '7_sensitivity', '8_vs_baseline']"
+  },
+  {
+   "id": "EXP-0007",
+   "type": "evaluation",
+   "family": "mean_reversion",
+   "version": "mean_reversion-v1.0-baseline",
+   "at": "2026-12-18T18:02:53Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0022",
+    "F-0023"
+   ]
+  },
+  {
+   "id": "EXP-0008",
+   "type": "hypothesis_test",
+   "family": "mean_reversion",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": null,
+   "parent_version": "mean_reversion-v1.0-baseline",
+   "candidate_version": "mean_reversion-v1.1",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:03:07Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0009",
+   "type": "hypothesis_test",
+   "family": "mean_reversion",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": null,
+   "parent_version": "mean_reversion-v1.0-baseline",
+   "candidate_version": "mean_reversion-v1.2",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:03:24Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0010",
+   "type": "evaluation",
+   "family": "momentum",
+   "version": "momentum-v1.0-baseline",
+   "at": "2026-12-18T18:03:40Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0024",
+    "F-0025"
+   ]
+  },
+  {
+   "id": "EXP-0011",
+   "type": "hypothesis_test",
+   "family": "momentum",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     5.5
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": null,
+   "parent_version": "momentum-v1.0-baseline",
+   "candidate_version": "momentum-v1.1",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:03:54Z",
+   "data_fingerprint": "52f4eccc0b31f0ab",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0012",
+   "type": "evaluation",
+   "family": "spot_perp",
+   "version": "spot_perp-v1.0-baseline",
+   "at": "2026-12-18T18:10:57Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0036",
+    "F-0037"
+   ]
+  },
+  {
+   "id": "EXP-0013",
+   "type": "hypothesis_test",
+   "family": "spot_perp",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "spot_perp-v1.0-baseline",
+   "candidate_version": "spot_perp-v1.3",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:11:04Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0014",
+   "type": "hypothesis_test",
+   "family": "spot_perp",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "spot_perp-v1.0-baseline",
+   "candidate_version": "spot_perp-v1.4",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:11:11Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0015",
+   "type": "evaluation",
+   "family": "perp_perp",
+   "version": "perp_perp-v1.0-baseline",
+   "at": "2026-12-18T18:11:19Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0038",
+    "F-0039"
+   ]
+  },
+  {
+   "id": "EXP-0016",
+   "type": "hypothesis_test",
+   "family": "perp_perp",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ],
+    [
+     "negative_net",
+     1.6666666666666665
+    ],
+    [
+     "exchange_failure",
+     1.5833333333333335
+    ],
+    [
+     "settlement_assumption",
+     1.5
+    ],
+    [
+     "excessive_fees",
+     1.4166666666666667
+    ],
+    [
+     "forecast_error",
+     1.3333333333333333
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "perp_perp-v1.0-baseline",
+   "candidate_version": "perp_perp-v1.3",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:11:34Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0017",
+   "type": "hypothesis_test",
+   "family": "perp_perp",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ],
+    [
+     "negative_net",
+     1.6666666666666665
+    ],
+    [
+     "exchange_failure",
+     1.5833333333333335
+    ],
+    [
+     "settlement_assumption",
+     1.5
+    ],
+    [
+     "excessive_fees",
+     1.4166666666666667
+    ],
+    [
+     "forecast_error",
+     1.3333333333333333
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "perp_perp-v1.0-baseline",
+   "candidate_version": "perp_perp-v1.4",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:11:50Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": -21.27186835519933,
+     "net_roi": -0.002127186835519934,
+     "annualised_return": -0.008481635744424953,
+     "sharpe": -2.7892351383774177,
+     "sortino": -1.596724893023651,
+     "max_drawdown": -0.0023633529906026407,
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_funding_income": 2.577171423235127,
+     "total_fees": 19.0672150746,
+     "total_slippage": 5.476897703837612,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.6950730000004199,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 5.663140000000112,
+     "accounting_residual": 2.7355895326763857e-12,
+     "days": 91.25,
+     "capital_utilisation": 0.09382334537196096,
+     "avg_hold_h": 226.0
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0018",
+   "type": "evaluation",
+   "family": "mean_reversion",
+   "version": "mean_reversion-v1.0-baseline",
+   "at": "2026-12-18T18:12:06Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0040",
+    "F-0041"
+   ]
+  },
+  {
+   "id": "EXP-0019",
+   "type": "hypothesis_test",
+   "family": "mean_reversion",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "mean_reversion-v1.0-baseline",
+   "candidate_version": "mean_reversion-v1.3",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:12:24Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0020",
+   "type": "hypothesis_test",
+   "family": "mean_reversion",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "mean_reversion-v1.0-baseline",
+   "candidate_version": "mean_reversion-v1.4",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:12:45Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0021",
+   "type": "evaluation",
+   "family": "momentum",
+   "version": "momentum-v1.0-baseline",
+   "at": "2026-12-18T18:13:04Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0042",
+    "F-0043"
+   ]
+  },
+  {
+   "id": "EXP-0022",
+   "type": "hypothesis_test",
+   "family": "momentum",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": "new dataset since earlier rejection",
+   "parent_version": "momentum-v1.0-baseline",
+   "candidate_version": "momentum-v1.2",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:13:21Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0023",
+   "type": "hypothesis_test",
+   "family": "momentum",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     10.0
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": null,
+   "parent_version": "momentum-v1.0-baseline",
+   "candidate_version": "momentum-v1.3",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:13:39Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": -20.50950427699354,
+     "net_roi": -0.0020509504276993162,
+     "annualised_return": -0.008178597299058121,
+     "sharpe": -2.778464904673285,
+     "sortino": -1.4894681313619398,
+     "max_drawdown": -0.0022392118152514406,
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_funding_income": 2.197082522338526,
+     "total_fees": 19.1310874686,
+     "total_slippage": 5.910292330731175,
+     "total_borrow": 0.0,
+     "basis_pnl": 2.3347930000007437,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 5.663140000000112,
+     "accounting_residual": -1.6342482922482304e-12,
+     "days": 91.25,
+     "capital_utilisation": 0.0736566298950436,
+     "avg_hold_h": 174.33333333333334
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0024",
+   "type": "evaluation",
+   "family": "portfolio",
+   "version": "portfolio-v1.0-baseline",
+   "at": "2026-12-18T18:13:57Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0044",
+    "F-0045"
+   ]
+  },
+  {
+   "id": "EXP-0025",
+   "type": "hypothesis_test",
+   "family": "portfolio",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     7.0
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": null,
+   "parent_version": "portfolio-v1.0-baseline",
+   "candidate_version": "portfolio-v1.1",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:14:14Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0026",
+   "type": "hypothesis_test",
+   "family": "portfolio",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     7.0
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": null,
+   "parent_version": "portfolio-v1.0-baseline",
+   "candidate_version": "portfolio-v1.2",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:14:33Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": -21.27186835519933,
+     "net_roi": -0.002127186835519934,
+     "annualised_return": -0.008481635744424953,
+     "sharpe": -2.7892351383774177,
+     "sortino": -1.596724893023651,
+     "max_drawdown": -0.0023633529906026407,
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_funding_income": 2.577171423235127,
+     "total_fees": 19.0672150746,
+     "total_slippage": 5.476897703837612,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.6950730000004199,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 5.663140000000112,
+     "accounting_residual": 2.7355895326763857e-12,
+     "days": 91.25,
+     "capital_utilisation": 0.09382334537196096,
+     "avg_hold_h": 226.0
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0027",
+   "type": "evaluation",
+   "family": "adaptive",
+   "version": "adaptive-v1.0-baseline",
+   "at": "2026-12-18T18:14:51Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "windows": {
+    "train": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 182.54,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "validation": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "failures": [
+    "F-0046",
+    "F-0047"
+   ]
+  },
+  {
+   "id": "EXP-0028",
+   "type": "hypothesis_test",
+   "family": "adaptive",
+   "hypothesis": "H-NOTRADE-1",
+   "hypothesis_text": "Relax the entry hurdle (x0.6) and allow 3 more break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     7.0
+    ]
+   ],
+   "skipped_hypotheses": [],
+   "retest_reason": null,
+   "parent_version": "adaptive-v1.0-baseline",
+   "candidate_version": "adaptive-v1.1",
+   "change": {
+    "entry_min_apr": 0.072,
+    "max_breakeven_settlements": 12
+   },
+   "at": "2026-12-18T18:15:15Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  },
+  {
+   "id": "EXP-0029",
+   "type": "hypothesis_test",
+   "family": "adaptive",
+   "hypothesis": "H-NOTRADE-2",
+   "hypothesis_text": "Low-funding regime: plan a 30-day hold (costs amortised over 720h, min hold 7d) and accept 6% net APR with up to 30 8h-equivalent break-even settlements.",
+   "addresses": [
+    "no_trades"
+   ],
+   "weaknesses_at_start": [
+    [
+     "no_trades",
+     7.0
+    ]
+   ],
+   "skipped_hypotheses": [
+    [
+     "H-NOTRADE-1",
+     "already tested on this parent and dataset"
+    ]
+   ],
+   "retest_reason": null,
+   "parent_version": "adaptive-v1.0-baseline",
+   "candidate_version": "adaptive-v1.2",
+   "change": {
+    "horizon_h": 720,
+    "min_hold_h": 168,
+    "entry_min_apr": 0.06,
+    "max_breakeven_settlements": 30
+   },
+   "at": "2026-12-18T18:15:43Z",
+   "data_fingerprint": "a226069312250e46",
+   "synthetic_data": false,
+   "validation": {
+    "parent": {
+     "net_profit": 0.0,
+     "net_roi": 0.0,
+     "annualised_return": 0.0,
+     "sharpe": null,
+     "sortino": null,
+     "max_drawdown": 0.0,
+     "trades": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "net_funding_income": 0.0,
+     "total_fees": 0.0,
+     "total_slippage": 0.0,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.0,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 0.0,
+     "accounting_residual": 0.0,
+     "days": 91.25,
+     "capital_utilisation": 0.0,
+     "avg_hold_h": null
+    },
+    "candidate": {
+     "net_profit": -22.279022949942373,
+     "net_roi": -0.002227902294994255,
+     "annualised_return": -0.008881871535953878,
+     "sharpe": -4.104440339219477,
+     "sortino": -2.779080171317105,
+     "max_drawdown": -0.0024186244611126284,
+     "trades": 3,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "net_funding_income": 1.297795471751579,
+     "total_fees": 18.846050495700002,
+     "total_slippage": 5.25766992599779,
+     "total_borrow": 0.0,
+     "basis_pnl": 0.5269020000003053,
+     "liquidation_events": 0,
+     "residual_directional_exposure_max_usd": 5.488909999999578,
+     "accounting_residual": 3.5349501104064984e-12,
+     "days": 91.25,
+     "capital_utilisation": 0.08786063251129338,
+     "avg_hold_h": 215.0
+    }
+   },
+   "decision": "rejected",
+   "reason": "did not beat its parent on the validation window; test window left untouched"
+  }
+ ]
+}

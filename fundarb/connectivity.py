@@ -36,7 +36,7 @@ def test_exchange(name, asset="BTC", ws_seconds=0) -> dict:
         specs = ex.contracts()
         sp = resolve(specs, asset)
         state["spec"] = sp
-        return {"contracts": len(specs), "sample": dc.asdict(sp) if sp else None}
+        return {"contracts": len(specs), "source": getattr(ex, "spec_source", "exchange_api"), "sample": dc.asdict(sp) if sp else None}
 
     if not _step(r, "contracts", contracts) or not state.get("spec"):
         r["ok"] = False

@@ -1,0 +1,629 @@
+{
+ "mocked": false,
+ "tested_at": 1797621110036,
+ "exchanges": {
+  "binance": {
+   "exchange": "binance",
+   "tested_at": 1797621110036,
+   "contracts": {
+    "ok": true,
+    "ms": 511.1,
+    "contracts": 5,
+    "source": "reconstructed_static",
+    "sample": {
+     "exchange": "binance",
+     "native": "BTCUSDT",
+     "asset": "BTC",
+     "quote": "USDT",
+     "settle": "USDT",
+     "kind": "linear",
+     "contract_size": 1.0,
+     "funding_interval_h": 8.0,
+     "funding_cap": null,
+     "funding_floor": null,
+     "price_ref": "mark",
+     "lot": null,
+     "tick": null,
+     "max_leverage": null,
+     "mmr": null,
+     "active": true,
+     "spot_native": "BTCUSDT"
+    }
+   },
+   "snapshots": {
+    "ok": false,
+    "category": "geo_blocked",
+    "error": "[geo_blocked] 451 https://fapi.binance.com/fapi/v1/premiumIndex: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 812.9,
+    "events": 0
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 253.7,
+    "bars": 0,
+    "price_kind": "mark"
+   },
+   "perp_book": {
+    "ok": false,
+    "category": "geo_blocked",
+    "error": "[geo_blocked] 451 https://fapi.binance.com/fapi/v1/depth: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+   },
+   "spot_book": {
+    "ok": false,
+    "category": "geo_blocked",
+    "error": "[geo_blocked] 451 https://api.binance.com/api/v3/depth: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+   },
+   "websocket": {
+    "exchange": "binance",
+    "connected": true,
+    "messages": 0,
+    "snapshots": 0,
+    "max_gap_s": 0.0,
+    "error": null,
+    "connect_ms": 731.5377400000216
+   },
+   "http": {
+    "calls": 6,
+    "errors": {
+     "geo_blocked": 6
+    },
+    "latency_ms_p50": 67.61386600010155,
+    "latency_ms_max": 511.0628900001757
+   },
+   "ok": false
+  },
+  "okx": {
+   "exchange": "okx",
+   "tested_at": 1797621129134,
+   "contracts": {
+    "ok": true,
+    "ms": 694.8,
+    "contracts": 571,
+    "source": "exchange_api",
+    "sample": {
+     "exchange": "okx",
+     "native": "BTC-USDT-SWAP",
+     "asset": "BTC",
+     "quote": "USDT",
+     "settle": "USDT",
+     "kind": "linear",
+     "contract_size": 0.01,
+     "funding_interval_h": 8.0,
+     "funding_cap": null,
+     "funding_floor": null,
+     "price_ref": "mark",
+     "lot": 0.01,
+     "tick": 0.1,
+     "max_leverage": 100.0,
+     "mmr": null,
+     "active": true,
+     "spot_native": "BTC-USDT"
+    }
+   },
+   "snapshots": {
+    "ok": true,
+    "ms": 859.8,
+    "count": 1,
+    "sample": {
+     "exchange": "okx",
+     "native": "BTC-USDT-SWAP",
+     "asset": "BTC",
+     "quote": "USDT",
+     "ts": 1797621129369,
+     "rate": 4.8465228564e-05,
+     "rate_kind": "current_period",
+     "interval_h": 8.0,
+     "next_funding_ts": 1797638400000,
+     "next_ts_source": "exchange_api",
+     "next_rate": null,
+     "mark": 45790.8,
+     "index": null,
+     "oracle": null,
+     "bid": 45789.7,
+     "ask": 45789.8,
+     "open_interest_usd": 1428422259.998265,
+     "volume_24h_usd": 8408402219.090499,
+     "cap": 0.00375,
+     "floor": -0.00375,
+     "latency_ms": null
+    },
+    "data_age_ms": 1320
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 213.4,
+    "events": 9
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 206.8,
+    "bars": 24,
+    "price_kind": "mark"
+   },
+   "perp_book": {
+    "ok": true,
+    "ms": 246.9,
+    "levels": 20,
+    "best_bid": 45780.2
+   },
+   "spot_book": {
+    "ok": true,
+    "ms": 274.5,
+    "levels": 20
+   },
+   "websocket": {
+    "exchange": "okx",
+    "connected": true,
+    "messages": 2,
+    "snapshots": 1,
+    "max_gap_s": 6.187700000737095e-05,
+    "error": null,
+    "connect_ms": 930.1301109999258
+   },
+   "http": {
+    "calls": 10,
+    "errors": {},
+    "latency_ms_p50": 237.47503100003087,
+    "latency_ms_max": 362.36342800020793
+   },
+   "ok": true
+  },
+  "hyperliquid": {
+   "exchange": "hyperliquid",
+   "tested_at": 1797621142796,
+   "contracts": {
+    "ok": true,
+    "ms": 445.5,
+    "contracts": 235,
+    "source": "exchange_api",
+    "sample": {
+     "exchange": "hyperliquid",
+     "native": "BTC",
+     "asset": "BTC",
+     "quote": "USDC",
+     "settle": "USDC",
+     "kind": "linear",
+     "contract_size": 1.0,
+     "funding_interval_h": 1.0,
+     "funding_cap": 0.04,
+     "funding_floor": -0.04,
+     "price_ref": "oracle",
+     "lot": 1e-05,
+     "tick": null,
+     "max_leverage": 40.0,
+     "mmr": null,
+     "active": true,
+     "spot_native": null
+    }
+   },
+   "snapshots": {
+    "ok": true,
+    "ms": 515.0,
+    "count": 1,
+    "sample": {
+     "exchange": "hyperliquid",
+     "native": "BTC",
+     "asset": "BTC",
+     "quote": "USDC",
+     "ts": 1797621143756,
+     "rate": 1.25e-05,
+     "rate_kind": "predicted",
+     "interval_h": 1.0,
+     "next_funding_ts": 1797624000000,
+     "next_ts_source": "reconstructed",
+     "next_rate": null,
+     "mark": 45773.0,
+     "index": null,
+     "oracle": 45791.0,
+     "bid": 45773.0,
+     "ask": 45774.0,
+     "open_interest_usd": 2252370533.3047,
+     "volume_24h_usd": 3715840932.918222,
+     "cap": 0.04,
+     "floor": -0.04,
+     "latency_ms": null
+    },
+    "data_age_ms": 1
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 444.0,
+    "events": 72
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 601.8,
+    "bars": 25,
+    "price_kind": "last"
+   },
+   "perp_book": {
+    "ok": true,
+    "ms": 581.5,
+    "levels": 20,
+    "best_bid": 45773.0
+   },
+   "websocket": {
+    "exchange": "hyperliquid",
+    "connected": true,
+    "messages": 12,
+    "snapshots": 11,
+    "max_gap_s": 1.2946959049995712,
+    "error": null,
+    "connect_ms": 469.9967389997255
+   },
+   "http": {
+    "calls": 5,
+    "errors": {},
+    "latency_ms_p50": 205.55160300045827,
+    "latency_ms_max": 444.3463959996734
+   },
+   "ok": true
+  },
+  "gate": {
+   "exchange": "gate",
+   "tested_at": 1797621156056,
+   "contracts": {
+    "ok": true,
+    "ms": 1788.8,
+    "contracts": 1036,
+    "source": "exchange_api",
+    "sample": {
+     "exchange": "gate",
+     "native": "BTC_USDT",
+     "asset": "BTC",
+     "quote": "USDT",
+     "settle": "USDT",
+     "kind": "linear",
+     "contract_size": 0.0001,
+     "funding_interval_h": 8.0,
+     "funding_cap": 0.003,
+     "funding_floor": -0.003,
+     "price_ref": "mark",
+     "lot": 1.0,
+     "tick": 0.1,
+     "max_leverage": 200.0,
+     "mmr": 0.003,
+     "active": true,
+     "spot_native": "BTC_USDT"
+    }
+   },
+   "snapshots": {
+    "ok": true,
+    "ms": 517.3,
+    "count": 1,
+    "sample": {
+     "exchange": "gate",
+     "native": "BTC_USDT",
+     "asset": "BTC",
+     "quote": "USDT",
+     "ts": 1797621158361,
+     "rate": 8.92e-05,
+     "rate_kind": "current_period",
+     "interval_h": 8.0,
+     "next_funding_ts": 1797638400000,
+     "next_ts_source": "exchange_api",
+     "next_rate": 8.92e-05,
+     "mark": 45783.06,
+     "index": 45802.84,
+     "oracle": null,
+     "bid": 45781.2,
+     "ask": 45781.7,
+     "open_interest_usd": 3559884850.0225677,
+     "volume_24h_usd": 4460900096.0,
+     "cap": 0.003,
+     "floor": -0.003,
+     "latency_ms": null
+    },
+    "data_age_ms": 1
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 175.7,
+    "events": 9
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 171.5,
+    "bars": 24,
+    "price_kind": "mark"
+   },
+   "perp_book": {
+    "ok": true,
+    "ms": 170.6,
+    "levels": 20,
+    "best_bid": 45789.2
+   },
+   "spot_book": {
+    "ok": true,
+    "ms": 189.5,
+    "levels": 20
+   },
+   "http": {
+    "calls": 8,
+    "errors": {},
+    "latency_ms_p50": 189.3559139998615,
+    "latency_ms_max": 1559.8340970000208
+   },
+   "ok": true
+  },
+  "bitget": {
+   "exchange": "bitget",
+   "tested_at": 1797621159070,
+   "contracts": {
+    "ok": true,
+    "ms": 999.5,
+    "contracts": 922,
+    "source": "exchange_api",
+    "sample": {
+     "exchange": "bitget",
+     "native": "BTCUSDT",
+     "asset": "BTC",
+     "quote": "USDT",
+     "settle": "USDT",
+     "kind": "linear",
+     "contract_size": 0.0001,
+     "funding_interval_h": 8.0,
+     "funding_cap": null,
+     "funding_floor": null,
+     "price_ref": "mark",
+     "lot": 0.0001,
+     "tick": null,
+     "max_leverage": 150.0,
+     "mmr": null,
+     "active": true,
+     "spot_native": "BTCUSDT"
+    }
+   },
+   "snapshots": {
+    "ok": true,
+    "ms": 583.7,
+    "count": 1,
+    "sample": {
+     "exchange": "bitget",
+     "native": "BTCUSDT",
+     "asset": "BTC",
+     "quote": "USDT",
+     "ts": 1797621160183,
+     "rate": 7.2e-05,
+     "rate_kind": "predicted",
+     "interval_h": 8.0,
+     "next_funding_ts": 1797638400000,
+     "next_ts_source": "reconstructed",
+     "next_rate": null,
+     "mark": 45783.5,
+     "index": 45803.681739130436,
+     "oracle": null,
+     "bid": 45783.4,
+     "ask": 45783.5,
+     "open_interest_usd": 1703588216.8007722,
+     "volume_24h_usd": 3205098408.05212,
+     "cap": null,
+     "floor": null,
+     "latency_ms": null
+    },
+    "data_age_ms": 470
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 223.4,
+    "events": 9
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 237.7,
+    "bars": 23,
+    "price_kind": "mark"
+   },
+   "perp_book": {
+    "ok": true,
+    "ms": 223.7,
+    "levels": 100,
+    "best_bid": 45783.4
+   },
+   "spot_book": {
+    "ok": true,
+    "ms": 214.2,
+    "levels": 20
+   },
+   "http": {
+    "calls": 7,
+    "errors": {},
+    "latency_ms_p50": 237.13289900024392,
+    "latency_ms_max": 578.5508459994162
+   },
+   "ok": true
+  },
+  "kucoin": {
+   "exchange": "kucoin",
+   "tested_at": 1797621161552,
+   "contracts": {
+    "ok": true,
+    "ms": 632.0,
+    "contracts": 725,
+    "source": "exchange_api",
+    "sample": {
+     "exchange": "kucoin",
+     "native": "XBTUSDTM",
+     "asset": "BTC",
+     "quote": "USDT",
+     "settle": "USDT",
+     "kind": "linear",
+     "contract_size": 0.001,
+     "funding_interval_h": 8.0,
+     "funding_cap": 0.003,
+     "funding_floor": -0.003,
+     "price_ref": "mark",
+     "lot": 0.001,
+     "tick": 0.1,
+     "max_leverage": 125.0,
+     "mmr": 0.004,
+     "active": true,
+     "spot_native": "BTC-USDT"
+    }
+   },
+   "snapshots": {
+    "ok": true,
+    "ms": 719.0,
+    "count": 1,
+    "sample": {
+     "exchange": "kucoin",
+     "native": "XBTUSDTM",
+     "asset": "BTC",
+     "quote": "USDT",
+     "ts": 1797621162669,
+     "rate": 0.0001,
+     "rate_kind": "current_period",
+     "interval_h": 8.0,
+     "next_funding_ts": 1797638400366,
+     "next_ts_source": "exchange_api",
+     "next_rate": null,
+     "mark": 45772.3,
+     "index": 45794.17,
+     "oracle": null,
+     "bid": 45782.8,
+     "ask": 45782.9,
+     "open_interest_usd": 514682645.15990007,
+     "volume_24h_usd": 358439543.1402,
+     "cap": 0.003,
+     "floor": -0.003,
+     "latency_ms": null
+    },
+    "data_age_ms": 234
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 237.1,
+    "events": 9
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 248.3,
+    "bars": 24,
+    "price_kind": "last"
+   },
+   "perp_book": {
+    "ok": true,
+    "ms": 224.6,
+    "levels": 20,
+    "best_bid": 45782.8
+   },
+   "spot_book": {
+    "ok": true,
+    "ms": 476.9,
+    "levels": 20
+   },
+   "http": {
+    "calls": 7,
+    "errors": {},
+    "latency_ms_p50": 248.11516899990238,
+    "latency_ms_max": 613.8786989995424
+   },
+   "ok": true
+  },
+  "bybit": {
+   "exchange": "bybit",
+   "tested_at": 1797621164090,
+   "contracts": {
+    "ok": false,
+    "category": "geo_blocked",
+    "error": "[geo_blocked] 403 https://api.bybit.com/v5/market/instruments-info: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+   },
+   "ok": false
+  },
+  "kraken": {
+   "exchange": "kraken",
+   "tested_at": 1797621164606,
+   "contracts": {
+    "ok": true,
+    "ms": 692.3,
+    "contracts": 195,
+    "source": "exchange_api",
+    "sample": {
+     "exchange": "kraken",
+     "native": "PF_XBTUSD",
+     "asset": "BTC",
+     "quote": "USD",
+     "settle": "USD",
+     "kind": "linear",
+     "contract_size": 1.0,
+     "funding_interval_h": 1.0,
+     "funding_cap": null,
+     "funding_floor": null,
+     "price_ref": "mark",
+     "lot": null,
+     "tick": null,
+     "max_leverage": null,
+     "mmr": null,
+     "active": true,
+     "spot_native": null
+    }
+   },
+   "snapshots": {
+    "ok": true,
+    "ms": 362.1,
+    "count": 1,
+    "sample": {
+     "exchange": "kraken",
+     "native": "PF_XBTUSD",
+     "asset": "BTC",
+     "quote": "USD",
+     "ts": 1797621165660,
+     "rate": 5.23894049658693e-07,
+     "rate_kind": "current_period",
+     "interval_h": 1.0,
+     "next_funding_ts": 1797624000000,
+     "next_ts_source": "reconstructed",
+     "next_rate": -4.8635817347627095e-06,
+     "mark": 45765.42748507129,
+     "index": 45764.5,
+     "oracle": null,
+     "bid": 45765.0,
+     "ask": 45766.0,
+     "open_interest_usd": 135524048.31165373,
+     "volume_24h_usd": 484445075.1737,
+     "cap": null,
+     "floor": null,
+     "latency_ms": null
+    },
+    "data_age_ms": 0
+   },
+   "funding_history_3d": {
+    "ok": true,
+    "ms": 612.1,
+    "events": 72
+   },
+   "perp_bars_1d": {
+    "ok": true,
+    "ms": 142.3,
+    "bars": 24,
+    "price_kind": "mark"
+   },
+   "perp_book": {
+    "ok": true,
+    "ms": 339.4,
+    "levels": 20,
+    "best_bid": 1.0
+   },
+   "http": {
+    "calls": 5,
+    "errors": {},
+    "latency_ms_p50": 360.0737950000621,
+    "latency_ms_max": 690.8046810003725
+   },
+   "ok": true
+  }
+ },
+ "summary": {
+  "binance": "partial",
+  "okx": "ok",
+  "hyperliquid": "ok",
+  "gate": "ok",
+  "bitget": "ok",
+  "kucoin": "ok",
+  "bybit": "failed",
+  "kraken": "ok"
+ }
+}

@@ -22,7 +22,7 @@ CATEGORIES = {
     "data_quality": ("Gaps in the history used for decisions.", []),
     "rule_violation": ("Residual directional exposure beyond tolerance (hedge mismatch).", ["H-SIZE-1"]),
     "backtest_bug": ("Accounting identity broken: equity change != sum of trade P&L.", []),
-    "no_trades": ("The strategy never found an entry meeting its rules.", ["H-NOTRADE-1"]),
+    "no_trades": ("The strategy never found an entry meeting its rules.", ["H-NOTRADE-1", "H-NOTRADE-2", "H-FEE-2"]),
     "negative_net": ("Strategy lost money overall after costs.", ["H-FEE-1", "H-REV-1"]),
 }
 

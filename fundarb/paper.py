@@ -317,7 +317,7 @@ class PaperEngine:
 
     def run(self, minutes, interval_s):
         end = time.monotonic() + minutes * 60
-        sess = {"start": self.clock(), "ticks": 0}
+        sess = {"start": self.clock(), "ticks": 0, "version": getattr(self, "version", None)}
 
         def _stop(*_):
             self.stop = True
@@ -355,12 +355,13 @@ def report(state) -> dict:
             "liquidations": len(state["liquidations"]), "warnings": len(state["warnings"]), "sessions": len(state["sessions"])}
 
 
-def run_session(cfg, minutes, interval_s, exchange_names, assets, params, reset=False, history_days=45):
+def run_session(cfg, minutes, interval_s, exchange_names, assets, params, reset=False, history_days=45, version=None):
     if reset and os.path.exists(STATE):
         os.remove(STATE)
     store = Store(cfg["data"]["dir"])
     collect(cfg, store, exchange_names, assets, history_days)        # warm-up history for the strategy's statistics
     ad = {n: exchanges.get(n) for n in exchange_names}
     eng = PaperEngine(cfg, FundingStrategy(params, cfg), ad, store)
+    eng.version = version
     eng.build_market(assets)
     return eng.run(minutes, interval_s)

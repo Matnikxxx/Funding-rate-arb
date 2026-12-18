@@ -252,7 +252,7 @@
   },
   {
    "id": "FR-EN-03",
-   "text": "Break-even: settlements on the receiving leg needed to recover open+close costs must be <= max_breakeven_settlements.",
+   "text": "Break-even: settlements on the receiving leg needed to recover open+close costs, expressed in 8h-equivalent settlements (hours / 8), must be <= max_breakeven_settlements.",
    "source": "\u00a77 break-even holding period",
    "implementation": [
     "fundarb/strategies.py::FundingStrategy._cand",

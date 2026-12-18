@@ -46,7 +46,7 @@ def parse_bybit(msg, specs, cache={}):
 
 
 def okx_sub(natives):
-    return "wss://ws.okx.com:8443/ws/v5/public", [{"op": "subscribe", "args": [{"channel": "funding-rate", "instId": n} for n in natives]}]
+    return "wss://ws.okx.com/ws/v5/public", [{"op": "subscribe", "args": [{"channel": "funding-rate", "instId": n} for n in natives]}]
 
 
 def parse_okx(msg, specs):
